@@ -1,0 +1,247 @@
+<title>첫번째 살인 100화</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 연재 기획서. 5부 구조, 부마다 목표 → 100화 회차표(번호·제목·내용·태그). 누아르 단일 다크 톤 */
+:root{
+  --ink:#0e0f12; --panel:#17181d; --panel2:#1f2027; --line:#2e3039;
+  --paper:#e9e6df; --mute:#9a9aa3; --blood:#b3262e; --sodium:#d9a441; --cold:#7fa3c9; --moss:#8fb08a;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif KR",serif;
+  --body:"Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 80px}
+.wrap{max-width:760px;margin:0 auto}
+header.cover{padding-block:64px 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,12vw,84px);line-height:1;margin:16px 0 12px}
+h1 span{color:var(--blood)}
+.cover p{font-family:var(--serif);color:var(--mute);margin:0;max-width:36em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:13px;color:var(--mute)}
+.facts b{color:var(--paper);font-weight:500;margin-left:4px}
+h2.sec{font-family:var(--display);font-weight:400;font-size:26px;margin:56px 0 16px}
+.rules{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.rules li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;font-size:14px}
+.rules li b{color:var(--sodium);font-weight:500}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;letter-spacing:.06em;background:var(--panel2);padding:9px 10px}
+td{border-top:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--paper);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:3px;margin-right:4px;letter-spacing:.04em;border:1px solid currentColor;line-height:1.5;vertical-align:1px}
+.t-o{color:var(--paper)} .t-f{color:var(--sodium)} .t-r{color:var(--blood)} .t-k{color:var(--cold)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);display:flex;gap:6px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--line);margin-top:40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+nav.toc a{flex:none;color:var(--mute);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--paper);border-color:var(--mute);outline:none}
+section.part{padding-top:44px;scroll-margin-top:60px}
+.part-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.part-no{font-family:var(--display);color:var(--blood);letter-spacing:.1em}
+.part-head h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0}
+.part-range{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.goal{margin:10px 0 18px;padding:12px 16px;border-left:3px solid var(--blood);background:var(--panel);font-size:14px}
+.goal b{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--mute);font-weight:500;margin-bottom:2px}
+ol.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ep{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ep .n{font-family:var(--display);font-size:20px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;line-height:1.3}
+.ep .c{min-width:0}
+.ep .tt{font-weight:700;font-size:15.5px}
+.ep .tt .tag{margin-left:6px}
+.ep .d{color:#c9c6bf;font-size:14px;margin-top:2px}
+.ep .h{font-size:12.5px;color:var(--sodium);margin-top:4px}
+.ep .h::before{content:"엔딩 ▸ ";opacity:.7}
+.ep.key .n{color:var(--blood)}
+.flash .ep{background:#15130f}
+.end{text-align:center;padding:60px 0 0}
+.end .t{font-family:var(--display);font-size:clamp(30px,8vw,50px);color:var(--blood)}
+.end .s{color:var(--mute);font-family:var(--serif);margin-top:6px}
+@media (max-width:480px){.ep{grid-template-columns:38px 1fr;gap:10px}.ep .n{font-size:17px}}
+</style>
+
+<div class="wrap">
+<header class="cover">
+  <div class="eyebrow">웹툰 연재 기획서 · 100화</div>
+  <h1>첫번째 <span>살인</span></h1>
+  <p>무명배우를 슈퍼스타로 만든 건, 그를 가장 사랑한 사람이었다.</p>
+  <div class="facts"><span>장르<b>미스터리 스릴러</b></span><span>분량<b>5부 100화</b></span><span>구조<b>현재 95화 + 회상 5화</b></span><span>결말<b>원안 그대로</b></span></div>
+</header>
+
+<h2 class="sec">이 이야기를 지키는 세 가지 규칙</h2>
+<ul class="rules">
+  <li><b>1. 진우의 속마음은 한강 이야기만 나오면 비운다.</b> 뉴스를 볼 때, 한강 질문을 받을 때 진우의 표정은 손, 뒷모습, 그림자로만 보여준다. 속마음 독백은 쓰지 않는다. 독자가 "혹시 진짜 범인?"과 "억울한 사람"을 오가게 만든다.</li>
+  <li><b>2. 스폰서는 얼굴을 끝까지 숨긴다.</b> 반지 낀 손, 목소리, 원피스 뒷모습, 휴대폰 연락처 '선생님'으로만 등장한다. 첫 피해자 마정희의 얼굴은 뉴스에서도 모자이크. 96화에서 처음 얼굴이 나온다.</li>
+  <li><b>3. 은재는 매 부마다 한 번 이상 보이지만, 독자가 '그냥 팬'으로 넘기게 한다.</b> 3부 술집 장면 전까지 은재의 얼굴은 정면으로 그리지 않는다.</li>
+</ul>
+
+<h2 class="sec">인물</h2>
+<div class="tw"><table><thead><tr><th>이름</th><th>설정</th><th>이야기 속 역할</th></tr></thead><tbody>
+<tr><td>서진우 (32)</td><td>대학로 연극배우. 눈에 띄게 잘생겼지만 무명. 시골 출신, 부모는 배우 일을 반대.</td><td>주인공. 용의자에서 국민 스타로. 한강의 밤을 숨기고 있다.</td></tr>
+<tr><td>이은재 (32)</td><td>트랜스여성. 물류센터 야간 근무. 진우의 소극장 첫 공연부터 다 본 1호 팬. 팬카페 닉네임 Ever_1.</td><td>진범. 진우를 부자로, 유명하게 만들기 위해 살인을 설계하고 자수한다.</td></tr>
+<tr><td>마정희 (44)</td><td>화장품 회사 대표. 극단 후원회 큰손. 진우 폰엔 '선생님'으로 저장.</td><td>스폰서이자 첫 피해자. 얼굴은 96화까지 숨김.</td></tr>
+<tr><td>박태식 (33)</td><td>극단 동기. 입이 거칠고 의리 있음. 5부에선 진우의 매니저.</td><td>"너 아니지?" 진우를 끝까지 붙잡는 친구.</td></tr>
+<tr><td>김민규 (31)</td><td>극단 후배. 진우에게 열등감.</td><td>언론에 익명 인터뷰를 한다. 진우가 풀려난 뒤 역풍을 맞는다.</td></tr>
+<tr><td>오세라 (30)</td><td>극단 여배우. 진우 편에 서다 악플 테러를 당함.</td><td>5부의 연인. "너 가끔 사람이 아닌 것 같아."</td></tr>
+<tr><td>윤채린 (37)</td><td>홈쇼핑 쇼호스트. 진우의 전여친. 가난 때문에 헤어짐.</td><td>네 번째 피해자. 진우를 용의자로 만드는 결정타.</td></tr>
+<tr><td>강필중 (52)</td><td>강력계 반장. 감으로 수사하는 베테랑.</td><td>진우를 범인으로 확신하고 몰아붙인다.</td></tr>
+<tr><td>신하린 (34)</td><td>프로파일러 출신 형사.</td><td>유일하게 '누군가 진우를 따라다녔다'는 걸 의심한다. 끝까지 증명하지 못한다.</td></tr>
+<tr><td>조민혁 (29)</td><td>사건 렉카 유튜버.</td><td>여론을 끓게 만드는 확성기.</td></tr>
+<tr><td>진우 부모</td><td>충북 시골에서 과수원.</td><td>4화에 말없이 공연장을 나간다. 이유는 97화에서 밝혀진다.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec">피해자와 은재가 그들을 고른 이유</h2>
+<div class="tw"><table><thead><tr><th>회차</th><th>피해자</th><th>진우와의 연결</th><th>은재의 진짜 이유 (92화 공개)</th></tr></thead><tbody>
+<tr><td>16화</td><td>마정희 (44) · 한강 둑</td><td>스폰서. 경찰은 끝까지 모른다.</td><td>진우가 남기고 간 사람. 살아 있었다.</td></tr>
+<tr><td>20화</td><td>한예솔 (39) · 와인바 사장</td><td>그날 밤 진우 일행이 그 바에서 마셨고, 진우에게 연락처를 줬다.</td><td>정희와 같은 외형, 같은 눈빛으로 진우를 봤다.</td></tr>
+<tr><td>25화</td><td>한소영 (41) · 캐스팅 디렉터</td><td>진우를 "얼굴뿐"이라며 오디션에서 떨어뜨렸다.</td><td>오빠를 무시했다.</td></tr>
+<tr><td>32화</td><td>윤채린 (37) · 전여친</td><td>헤어진 뒤 다시 연락해 왔다.</td><td>오빠를 버렸던 사람. 그리고 오빠가 용의자가 되어야 했다.</td></tr>
+<tr><td>61화</td><td>정미란 (40) · 방송사 기자</td><td>진우를 가장 앞장서서 공격했다.</td><td>오빠가 갇혀 있는 동안 죽어야 오빠가 풀려난다.</td></tr>
+</tbody></table></div>
+<div class="legend">공통점: 30대 후반~40대 초반, 원피스, 하이힐, 스타킹 결박, 둔기. 정희의 죽음을 연쇄살인 중 하나로 묻기 위한 패턴이다.</div>
+
+<nav class="toc" id="toc" aria-label="부 이동"></nav>
+<div class="legend" style="margin-top:14px">
+  <span><span class="tag t-o">원안</span>원래 시놉시스에 있던 장면</span>
+  <span><span class="tag t-f">복선</span>나중에 회수됨</span>
+  <span><span class="tag t-r">회수</span>앞의 복선을 풀어줌</span>
+  <span><span class="tag t-k">절단</span>부의 마지막 화</span>
+</div>
+<div id="parts"></div>
+<div class="end"><div class="t">범인의 첫번째 살인</div><div class="s">— 완결 —</div></div>
+</div>
+
+<script>
+const P=[
+{no:"1부",title:"무명",goal:"1화 첫 장면에서 시신(다리)을 먼저 보여주고 '그날까지 N일' 카운트다운으로 1부를 끌고 간다. 독자는 누가 죽는지, 진우와 무슨 관계인지 궁금해하며 진우의 가난과 갑자기 생긴 돈을 따라간다. '선생님'과 '1호 팬'은 배경에 스치듯 깔아둔다.",eps:[
+["막이 오르기 전","콜드 오픈: 새벽 한강 둑, 조깅하던 남자가 풀숲에 누운 여자를 발견한다. 원피스 밑단부터 발끝까지만 보인다. 살이 비치는 검은 스타킹, 묶인 발목, 벗겨진 하이힐 한 짝. 자막 '그날로부터 14일 전'. 이후 대학로 소극장, 관객 서른 명.","fo","마지막 장: '그날까지 14일'. 1부 모든 화가 이 숫자를 하나씩 줄이며 끝난다."],
+["대사 두 줄","영화 현장 단역. 감독이 \"잘생기기만 했지\" 하고 혀를 찬다. 현장 밖 누군가의 휴대폰 카메라가 진우를 찍고 있다.","f"],
+["객석 맨 뒷줄","부모님이 처음으로 상경해 공연을 본다. 무대 위에서 진우가 부모님을 발견하고 연기가 흔들린다.","o"],
+["인사 없는 퇴장","커튼콜 직전 부모님이 말없이 나간다. 로비에서 엇갈리고, 아버지는 전화를 받지 않는다. 로비 구석에 원피스 차림 여자의 뒷모습이 있다.","of","엄마의 문자: \"밥은 먹고 다니냐.\""],
+["소파 유목민","태식의 자취방, 세라네 소파, 민규의 반지하. 진우가 신세를 지며 사는 일상과 친구들의 짜증 섞인 우정.",""],
+["1호 팬","매 공연 같은 자리에 앉는 키 큰 팬. 손편지와 도시락. 진우는 고마워하지만 이름을 기억하지 못한다.","f"],
+["후원의 밤","극단 후원 행사. 대표가 '큰손 선생님'을 소개한다. 반지 낀 손과 목소리만 보인다. 진우에게 명함이 건네진다.","f"],
+["선생님","진우 폰의 연락처 '선생님'. 늦은 밤 전화를 받고 나가는 진우에게 태식이 \"여자냐?\" 묻고, 진우는 연기 레슨이라고 둘러댄다.","f"],
+["봉투","두꺼운 봉투를 든 진우가 ATM 앞에 한참 서 있다. 처음으로 엄마에게 돈을 부친다.",""],
+["오피스텔","진우가 갑자기 오피스텔로 이사한다. 극단 사람들이 놀란다. 계약서의 계약자 칸은 끝내 보여주지 않는다.","f"],
+["달라진 남자","새 코트, 시계, 택시. 극단에서 수군거림이 시작되고 민규의 질투가 자란다.",""],
+["건너편 편의점","은재 시점의 짧은 화. 오피스텔 건너편 편의점 창가에서 진우의 방 불빛을 본다. 독자에게는 '집착하는 팬' 정도로만 읽힌다.","f"],
+["오늘은 내가 쏜다","극단 회식. 진우가 카드를 높이 든다.","o"],
+["2차","룸 술집. \"너 돈 어디서 났냐\", \"부모님이 반대만 하셨는데\", \"금수저였네 이 거지 코스프레 미친놈\", \"아니야 아니라니깐\".","o"],
+["얘기 좀 해","취해서 귀가한 진우에게 '선생님'의 부재중 전화 17통. 문자 한 줄: \"얘기 좀 해. 지금.\" 진우가 한숨을 쉬며 코트를 걸친다. 암전.","fk","1부 끝. 마지막 장 '그날까지 0일'. 장소는 보여주지 않는다."]
+]},
+{no:"2부",title:"스타킹",goal:"연쇄살인이 시작되고, 피해자가 하나씩 진우 곁으로 다가온다. 독자가 처음으로 진우를 의심하게 만든다.",eps:[
+["속보","며칠 뒤. 한강공원에서 40대 여성 사업가 피살, 스타킹으로 손발 결박, 블랙박스 영상 사라짐. 뉴스를 보는 진우의 손에서 리모컨이 떨어진다. 얼굴은 보여주지 않는다.","or"],
+["강필중과 신하린","수사팀 소개. 지갑과 휴대폰이 없다. 강반장은 강도라고 하고, 신하린은 \"강도가 스타킹으로 묶어요?\" 하고 묻는다.",""],
+["삭제","진우가 휴대폰에서 연락처 하나를 지우는 손. 이름은 보이지 않는다.","f"],
+["끊긴 돈줄","오피스텔 관리비 독촉장. 진우는 다시 쪼들린다. 그때 영화 오디션 연락이 온다.",""],
+["두 번째","망원동 와인바 사장 한예솔 피살. 그날 밤 진우 일행이 그 바에서 마셨고, 사장은 진우에게 서비스 안주와 연락처를 줬다.","",""],
+["스타킹 살인마","언론이 이름을 붙인다. 원피스 매출 급감, 여성 혼자 귀가 공포. 사회 전체가 술렁인다.",""],
+["술맛 떨어지게","친구들 술자리. \"그 두 번째 여자 죽은 날 우리 그 동네서 마셨잖아, 소름.\" 진우가 잔을 내려놓는다. \"아 술맛 떨어지게.\"","o"],
+["프로파일","신하린이 피해자 외형의 공통점을 짚는다. 강반장은 치정이라고 본다. 수사팀 안의 갈등.",""],
+["얼굴뿐","오디션. 캐스팅 디렉터 한소영이 \"얼굴만 봐선 안 돼요\" 하며 진우를 떨어뜨린다. 객석 맨 끝에 앉아 있던 사람이 조용히 일어난다.","f"],
+["세 번째","한소영 피살. 진우의 오디션 당일 밤이다.",""],
+["교집합","신하린이 피해자 2, 3의 통화 기록에서 같은 번호를 찾는다. 서진우. 아직은 우연 수준.",""],
+["제가 지켜줄게요","공연장에 은재가 꽃다발을 들고 온다. \"오빠 요즘 힘들어 보여서.\" 카드에 적힌 한 줄: '제가 지켜줄게요.' 진우는 무심하게 받는다.","f"],
+["누가 해줬어?","우연히 만난 전여친 윤채린. 진우의 새 오피스텔을 비웃는다. \"누가 해줬어?\" 둘이 다툰다.",""],
+["채린의 기억","채린의 회상. 가난과 자존심 때문에 헤어졌다. 채린에게는 아직 마음이 남아 있다.",""],
+["한 번만","채린이 사과 전화를 건다. 진우는 받지 않는다. 문자: \"보고 싶어. 한 번만.\"",""],
+["발소리","친구들과 헤어지고 혼자 걷는 진우. 뒤따르는 발소리에 뒤돌아보지만 아무도 없다.","f"],
+["네 번째","윤채린 피살 속보.","o"],
+["단톡방","친구들이 각자 다른 곳에서 뉴스를 본다. \"미친, 그 새끼 범인 맞나 봐.\" \"내 그럴 줄 알았어.\" 진우는 그 방을 읽지 않는다.","o"],
+["숫자 4","수사본부 화이트보드. 피해자 네 명에서 뻗은 선이 하나의 이름으로 모인다. 서진우.",""],
+["○○○씨?","진우의 휴대폰이 울린다. \"서진우 씨 되시죠? 마포경찰서입니다.\"","ok","2부 끝."]
+]},
+{no:"3부",title:"용의자",goal:"온 나라가 진우를 범인으로 만든다. 한강의 밤에 대한 진우의 거짓말로 독자의 의심을 최고조로 끌어올린다.",eps:[
+["참고인","첫 조사. 진우는 협조적이다. 하지만 한강 사건 시각을 묻자 \"집에 있었어요\"라고 답한다.","f"],
+["알리바이 공백","강반장이 시각표를 펼친다. 네 건 모두 진우가 친구들과 헤어진 직후 한두 시간 사이에 일어났다. \"그래서 거길 그때 왜 갔냐고~\"","o"],
+["거짓말 하나","한강 사건 밤, 오피스텔 CCTV에 진우가 나가는 모습이 찍혀 있다. \"집에 있었다\"는 거짓말이었다. 진우는 편의점, 산책 하며 횡설수설한다.","f"],
+["압수수색","오피스텔 계약자는 페이퍼 회사, 월세는 현금. \"누가 내줬어?\" 진우는 \"아는 분이…\"에서 말을 멈춘다.","f"],
+["유출","경찰 내부에서 '30대 무명배우 용의자'가 새어 나간다. 실시간 검색어 1위.",""],
+["렉카","단역 스틸컷이 퍼지고, 유튜버 조민혁이 생방송을 켠다. \"이 눈빛 보세요.\"",""],
+["선 긋기","극단 공연이 취소되고 대표가 진우와 선을 긋는다. 세라만 남는다.",""],
+["익명 인터뷰","민규의 익명 인터뷰. \"여자 문제가 복잡했고, 갑자기 돈이 생겼어요.\"",""],
+["너 아니지","태식이 오피스텔에 찾아와 멱살을 잡는다. \"너 아니지? 아니라고 해.\" 진우는 \"아니야\"라고만 한다.",""],
+["엄마","부모님이 상경한다. 기자들을 뚫고 오는 엄마. 아버지는 차에서 내리지 않는다.",""],
+["그 일","아버지와 진우의 대면. \"그래서 내가 그 일 하지 말랬지.\" 무슨 일인지는 말하지 않는다.","f"],
+["피의자","신분이 피의자로 바뀐다. 포토라인.",""],
+["버스에서 내리며","호송버스에서 내리는 진우. \"저는 절대 범인이 아닙니다. 너무 억울합니다. 하지만 조사는 최대한 성실히 받겠습니다.\" 플래시가 터진다.","o"],
+["대한민국의 유일한 화제","출근길 지하철, 미용실, 단톡방, 예능 패널. 모든 사람이 진우 이야기만 한다.","o"],
+["그 여자","호프집. \"저럴 줄 알았어, 음흉하게 생겼잖아.\" 키 큰 여자가 진우를 옹호하고 욕을 하며 나간다. 입꼬리만 잡은 클로즈업, 아주 옅은 웃음.","of"],
+["따라다닌 사람","신하린의 가설. \"누군가 서진우의 동선을 따라다녔다면?\" 강반장은 웃어넘긴다.","f"],
+["판정 불가","거짓말탐지기. 대부분 통과하지만 한강 관련 질문에서만 판정 불가가 나온다.","f"],
+["무료 변론","언론을 노린 거물 변호사가 무료 변론을 자청한다.",""],
+["세라","세라가 공개적으로 진우를 옹호하고, 악플 테러를 받는다.",""],
+["Ever_1","회원 12명이던 진우 팬카페가 '서진우를 믿는 사람들'로 이름을 바꾸고 수만 명으로 커진다. 운영자 닉네임은 Ever_1.","f"],
+["기각","구속영장이 증거 부족으로 기각된다. 수사는 계속된다.",""],
+["신문지로 막은 창","오피스텔 문 앞의 계란 자국. 진우는 커튼을 치고, 한강이 보이는 창을 신문지로 막는다.","f"],
+["물소리","진우의 악몽. 물소리와 하이힐 소리. 무엇인지는 알 수 없다.","f"],
+["긴급체포","채린 집 근처 CCTV에 진우를 닮은 남자가 찍혀 있다. 긴급체포, 48시간.",""],
+["그날 밤 어디 있었어","취조실. 강반장이 마지막으로 묻는다. \"서진우, 한강 그날 밤 어디 있었어.\" 진우가 입을 여는 순간.","k","3부 끝."]
+]},
+{no:"4부",title:"자수",goal:"진우가 갇혀 있는 동안 또 한 명이 죽고, 진범이 걸어 들어온다. 진우는 누명을 벗고 정점에 오른다. 독자도 안심시킨다.",eps:[
+["다섯 번째","진우가 유치장에 있는 동안, 진우를 가장 앞장서 공격하던 기자 정미란이 피살된다. 같은 수법.","o"],
+["불가능","수사본부가 뒤집힌다. 강반장은 모방범이라 하고, 신하린은 \"원본이에요\"라고 한다.",""],
+["걸어 들어온 여자","경찰서 민원실, 하이힐 소리. \"스타킹 사건, 제가 했어요.\" 3부 술집의 그 입꼬리에서 얼굴 전체로 줌아웃.","or"],
+["이은재","범인의 신상. 32세, 트랜스여성, 물류센터 야간 근무. 독자만 알아본다. 6화의 그 팬이다.","r"],
+["외운 듯한 진술","\"예쁘고 잘나가는 여자들을 보면 질투가 나서 죽이고 싶었어요. 돈도 훔쳤고요.\" 너무 매끄럽다. 피해자들의 지갑과 휴대폰을 제출하는데, 마정희의 휴대폰만 초기화되어 있다.","of"],
+["맞아떨어지는 증거","매듭, 둔기, 동선이 전부 맞는다. 신하린만 이상하게 여긴다. 왜 다섯 번째는 하필 진우가 갇혀 있을 때였을까.","f"],
+["석방","경찰서 앞 플래시. 진우는 웃지 않는다.",""],
+["기자회견","눈물의 기자회견. \"저를 믿어주신 분들께 감사합니다.\"","o"],
+["미안해요 진우","여론이 뒤집힌다. 악플러들의 사과 릴레이.",""],
+["숨은 천사","보육원 봉사, 단역 시절 스태프에게 밥 산 이야기, 길고양이 사료. 미담 게시물을 처음 올린 계정은 Ever_1.","or"],
+["토크쇼","\"배우로도 안 풀리는데 범인으로까지 몰리니까 진짜 죽고 싶더라고요.\"","o"],
+["섭외 폭주","광고, 드라마 주연, 예능. 매니저 없이 감당이 안 돼 태식이 매니저가 된다.",""],
+["역풍","익명 인터뷰를 한 민규의 신상이 털린다. 진우는 민규를 감싸준다. 미담이 하나 더 생긴다.",""],
+["이은재 아세요?","강반장은 징계를 받는다. 신하린이 진우를 찾아와 사진을 내민다. \"이은재 씨 아세요?\" 진우는 한참 보다가 \"모르겠는데요\"라고 한다. 진심이다.","f"],
+["고통을 아는 눈","첫 주연 영화 촬영. 진우의 연기가 깊어졌다는 평이 쏟아진다.",""],
+["공판","재판 시작. 은재는 계속 방청석을 돌아본다. 진우는 한 번도 오지 않는다.",""],
+["동기","정신감정과 동기 공방. 은재는 '질투'만 반복한다.",""],
+["누구를 위해","신하린의 면회. \"당신, 누구를 위해 이런 거야?\" 은재가 웃는다.","f"],
+["선고","무기징역. 은재가 고개를 숙인다. \"감사합니다.\"","o"],
+["슈퍼스타","시상식 남우주연상. \"그 시간 저를 믿어준 모든 분들께.\" 교도소 TV 앞에서 은재가 박수를 친다.","k","4부 끝."]
+]},
+{no:"5부",title:"면회",goal:"2년 뒤 정점에 선 진우. 교도소에서 온 편지가 모든 것을 뒤집는다. 마지막 다섯 화는 2년 6개월 전 회상으로 반전을 완성한다.",eps:[
+["2년 후","초호화 펜트하우스. 샤워를 마친 진우가 가운만 걸치고 나온다. 역광에 빛나는 몸.","o"],
+["한강뷰","통유리 너머 한강. 진우가 블라인드를 내린다. 태식: \"이 뷰 때문에 산 집이잖아?\"","f"],
+["손","40대 드라마 제작사 대표가 원피스 차림으로 진우의 손을 잡는다. 진우가 과하게 뿌리친다. 모두가 당황한다.","f"],
+["끝까지 못 봐서","고향에 새로 지어드린 집. 아버지는 여전히 말이 없다. 엄마: \"그때 공연 끝까지 못 봐서 미안해.\"","f"],
+["세라","세라와 연인이 된다. 세라가 잠든 진우를 보며 말한다. \"너 가끔 사람이 아닌 것 같아.\"",""],
+["다시 물소리","악몽이 돌아온다. 물소리, 하이힐 소리, 그리고 이번엔 누군가의 목소리.",""],
+["정점","할리우드 진출 제안. 인생의 정점.",""],
+["등기","현관 앞 등기우편. 발신지: ○○교도소.","o"],
+["편지","편지 내용은 보여주지 않는다. 진우가 미친 사람처럼 옷을 걸치고 포르쉐로 질주한다.","o"],
+["접견실","유리벽을 사이에 둔 첫 대면. 화장기 없는 얼굴의 은재가 웃는다. \"드디어 와주셨네요.\"","o"],
+["1호 팬","소극장 첫 공연, 도시락, 손편지, 꽃다발. 진우는 아무것도 기억하지 못한다. \"괜찮아요. 오빠는 무대만 보면 되니까.\"","or"],
+["선물","\"오빠를 부자로, 유명하게 만들어 주고 싶었어요.\" 피해자를 고른 이유가 하나씩 밝혀진다. 채린은 오빠를 용의자로 만들어야 했기 때문에. 정미란은 오빠를 풀어주기 위해서.","or"],
+["미쳤어?","진우가 피를 토하듯 소리친다. \"미쳤어? 내 주변 사람들을 죽여?\"","o"],
+["다시는","\"당신, 두 번 다시 보고 싶지 않아.\" 진우가 의자를 박차고 문으로 걸어간다.","o"],
+["한강, 그 여자","등 뒤에서 은재가 말한다. \"한강.\" 진우가 멈춘다. \"…그 여자.\" 진우가 무릎을 꿇고 운다. 화면이 흐려진다.","ok"]
+]},
+{no:"회상",title:"2년 6개월 전",flash:true,goal:"얼굴을 숨겨온 스폰서가 처음 나온다. 1~4부에 깐 복선을 한꺼번에 회수하고 제목을 회수한다.",eps:[
+["선생님","7화 후원의 밤, 반지 낀 손의 주인 마정희가 처음으로 얼굴을 드러낸다. 따뜻한 미소, 선의라고 믿었던 시작.","or"],
+["선","용돈, 오피스텔, 집으로 부르는 밤들, 선을 넘는 손. 4화 회수: 공연장 로비에서 정희가 진우의 뺨을 쓰다듬는 걸 부모님이 보고 말없이 나간 것이었다.","or"],
+["그 밤","15화 문자 회수. 한강 둑에서 다툼. 붙잡는 정희를 진우가 뿌리치고, 정희가 둑 아래로 굴러떨어진다. 진우가 도망친다. 38화의 CCTV는 이 장면이었다.","or"],
+["둑 아래","나무 그늘에서 모든 걸 본 은재가 내려간다. 정희는 살아 있다. \"살려…\" 은재가 스타킹을 벗는다. 암전. 은재는 정희의 휴대폰과 지갑, 근처 차의 블랙박스를 챙긴다.","or"],
+["첫번째 살인","은재가 정희의 휴대폰 속 진우와의 메시지를 읽고 둑 위로 올라간다. 풀숲에 하이힐 한 짝(1화 회수). \"오빠, 이제 제가 다 해결할게요.\" 자막: 범인의 첫번째 살인.","ork","완결."]
+]}
+];
+const TAG={o:["t-o","원안"],f:["t-f","복선"],r:["t-r","회수"],k:["t-k","절단"]};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let n=0,html="",toc="";
+P.forEach((p,i)=>{
+  const start=n+1,end=n+p.eps.length,id="part"+(i+1);
+  toc+=`<a href="#${id}">${p.no} ${p.title}</a>`;
+  let li="";
+  for(const e of p.eps){
+    n++;
+    const tags=(e[2]||"").split("").filter(Boolean).map(t=>`<span class="tag ${TAG[t][0]}">${TAG[t][1]}</span>`).join("");
+    const key=(e[2]||"").includes("k")||(e[2]||"").includes("o");
+    li+=`<li class="ep${key?" key":""}"><div class="n">${n}</div><div class="c"><div class="tt">${esc(e[0])}${tags}</div><div class="d">${esc(e[1])}</div>${e[3]?`<div class="h">${esc(e[3])}</div>`:""}</div></li>`;
+  }
+  html+=`<section class="part${p.flash?" flash":""}" id="${id}"><div class="part-head"><span class="part-no">${p.no}</span><h3>${p.title}</h3><span class="part-range">${start}–${end}화 · ${p.eps.length}화</span></div><div class="goal"><b>이 부의 목표</b>${esc(p.goal)}</div><ol class="eps">${li}</ol></section>`;
+});
+document.getElementById("parts").innerHTML=html;
+document.getElementById("toc").innerHTML=toc;
+</script>

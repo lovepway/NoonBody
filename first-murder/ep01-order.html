@@ -1,0 +1,173 @@
+<title>1화 작화 지시서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono&display=swap">
+<style>
+/* Layout: 작화팀 지시서. 상단 진행률 → 장별 카드(각본 대사 / 프롬프트 복사 / 넣을 재료 / 완료 체크) */
+:root{
+  --ink:#0e0f12; --panel:#17181d; --panel2:#1f2027; --line:#2e3039; --paper:#e9e6df; --mute:#9a9aa3;
+  --blood:#b3262e; --sodium:#d9a441; --cold:#7fa3c9; --ok:#7fb38a;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif; --body:"Noto Sans KR",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-block:44px 20px}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,8vw,48px);margin:10px 0 6px;line-height:1.1}
+h1 span{color:var(--blood)}
+header p{margin:0;color:var(--mute);font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--blood);width:0;transition:width .3s}
+.bar span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:22px 0}
+.guide div{background:var(--panel);border:1px solid var(--line);padding:12px 14px;font-size:13.5px;min-width:0}
+.guide b{display:block;color:var(--sodium);font-size:12px;letter-spacing:.08em;font-weight:500;margin-bottom:2px}
+.cut{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.cut.done{opacity:.5}
+.head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.no{font-family:var(--display);font-size:24px;color:var(--blood);font-variant-numeric:tabular-nums;min-width:2ch}
+.head h3{margin:0;font-size:16px;flex:1;min-width:0}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.t-flow{color:var(--cold)} .t-done{color:var(--ok)}
+.ref{margin:0;width:150px;max-width:46%;background:var(--panel2);border:1px solid var(--line)}
+.ref img{display:block;width:100%;height:110px;object-fit:cover}
+.ref figcaption{font-size:11.5px;padding:4px 6px;color:var(--paper)} .t-me{color:var(--mute)}
+.done-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);cursor:pointer}
+.done-l input{width:18px;height:18px;accent-color:var(--blood)}
+.body{padding:12px 14px;display:grid;gap:10px}
+.lbl{font-size:11.5px;letter-spacing:.1em;color:var(--mute);margin-bottom:2px}
+.script{font-size:14px}
+.script q{display:block;quotes:none;color:var(--paper)}
+.script q::before{content:attr(data-w) "  ";color:var(--mute);font-size:12.5px}
+.ingr{display:flex;flex-wrap:wrap;gap:6px}
+.ingr span{font-size:12.5px;background:var(--panel2);border:1px solid var(--line);padding:2px 8px}
+.pbox{display:flex;gap:8px;align-items:flex-start}
+.pbox pre{flex:1;min-width:0;margin:0;font-family:var(--mono);font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:#0a0b0d;border:1px solid var(--line);padding:10px 12px;color:#c9c6bf;max-height:9.5em;overflow:auto}
+button.copy{flex:none;background:transparent;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:12.5px;padding:6px 10px;cursor:pointer}
+button.copy:hover,button.copy:focus-visible{color:var(--paper);border-color:var(--mute);outline:none}
+.me{font-size:13.5px;color:var(--mute)}
+.after{margin-top:28px;border:1px solid var(--line);background:var(--panel2);padding:18px}
+.after h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 8px}
+.after ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">작화팀 지시서 · 인스타 4:5 20장 중 Flow 생성 19장</div>
+  <h1>첫번째 <span>살인</span> 1화</h1>
+  <p><b>2장(달리는 발)이 새로 추가됐어요.</b> 완성 표시가 없는 장만 뽑으면 돼요. 장마다 프롬프트를 복사해 Flow에 넣고, 아래 적힌 재료를 함께 넣어 3:4 세로로 뽑아주세요. 마음에 드는 1장을 골라 "1화 6장"처럼 장 번호와 함께 올려주시면 됩니다. 글자는 넣지 않아요. 말풍선과 자막은 식자팀(Claude)이 얹어요.</p>
+</header>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="cnt"></span></div>
+
+<div class="guide">
+  <div><b>비율</b>모두 3:4 세로. 위아래만 살짝 잘라 4:5로 맞춰요.</div>
+  <div><b>재료는 적힌 것만</b>Flow는 재료 속 사람이나 물건을 그림에 그대로 넣어요. 그래서 '그림체'(의자의 여자) 재료는 넣지 않아요. 인물·장소 재료가 그림체를 잡아줘요.</div>
+  <div><b>순서</b>완성 표시 없는 장을 아무 순서로나 뽑으면 돼요.</div>
+  <div><b>흰 테두리가 생기면</b>그림이 칸 안에 작게 들어가고 위아래가 하얗게 나오면 그 장은 다시 뽑아주세요. 프롬프트에 막는 문구가 들어 있어요.</div>
+  <div><b>지금은 미뤄도 되는 것</b>진우 3부, 은재 자수, 접견실, 선생님 연락처는 1화에 안 나와요.</div>
+</div>
+
+<div id="cuts"></div>
+
+<div class="after">
+  <h2>올려주신 다음엔</h2>
+  <ol>
+    <li>검수팀: 점 위치, 의상, 와인색, 엉터리 글자, 얼굴 일관성 확인. 문제 있는 장만 수정 프롬프트로 다시 요청</li>
+    <li>식자·편집팀: 말풍선, 효과음, 자막, 제목을 얹고 4:5로 잘라 1화 20장 완성</li>
+    <li>게시글 문구와 해시태그 작성</li>
+    <li>대표님 검토: 완성본 페이지에서 장마다 댓글로 피드백</li>
+  </ol>
+</div>
+</div>
+
+<script>
+const STYLE="Modern Korean manhwa webtoon style, clean confident lineart, glossy soft-gradient cel shading with skin highlights, rich colors with moody neon accent lighting, glamorous sensual noir mood, simple uncluttered background with only a few key elements, soft blur or flat color areas.";
+const END=" Full-bleed vertical 3:4 illustration that fills the entire frame edge to edge: no borders, no white margins, no panel frame, no letterbox bars. No text, no letters, no signs, no watermark. Keep every character exactly as in the ingredient images: same face, hair, outfit and art style.";
+const JW=" Jinwoo has only one small mole directly under his right eye, and absolutely no other moles, spots or marks on his chin, cheeks, jaw or anywhere else on his face.";
+const LEGS="In tall grass on the slope of a lonely Han River embankment lies a woman, shown only from the hem of her tight-fitting ivory bodycon dress down to her feet; her face and upper body are out of frame. Her legs wear sheer black 15-denier stockings with skin tone faintly showing through. A beige patent stiletto heel is still on one foot; the other heel has come off and lies nearby in the grass.";
+const C=[
+ {t:"표지",ingr:["소품_베이지 하이힐","장소_한강 둑"],
+  script:[["자막","첫번째 살인 (제목)"],["자막","1화 · 막이 오르기 전"]],
+  p:"A single beige patent stiletto heel lying on its side in dark wet grass on a Han River embankment at night. One warm sodium streetlight glows in the upper right. Deep shadows with a faint dark red tint at the edges. The upper third of the frame is dark night sky. Empty scene with no people at all."},
+ {t:"달리는 발",ingr:["장소_한강 둑"],
+  script:[["효과음","탁탁탁"],["효과음","멈칫."]],
+  p:"Low close-up of a male jogger's legs and feet only, in black running tights and worn running shoes, on the wet paved path of the Han River embankment at dawn. Cold blue-grey light. The front foot slams down and skids to an abrupt stop, a small splash of water and grit kicking up, the back heel lifted mid-stride. Motion blur on the back leg. No upper body, no face. Leave dark empty space at the top of the frame."},
+ {t:"새벽의 발견",ingr:["장소_한강 둑"],
+  script:[["자막","새벽 5시 40분, 한강."],["효과음","헉.. 헉.. 헉.. (가쁜 숨 세 번)"]],
+  p:"Wide shot of the lonely Han River embankment at dawn, cold blue-grey light, the streetlight on the upper right switched off. A male jogger in a dark running jacket has stopped on the path at the top of the slope, seen from behind, frozen, staring down at the tall grass below. A distant bridge across the misty river. The jogger is the only person in the scene."},
+ {t:"112 신고",ingr:["장소_한강 둑"],
+  script:[["효과음","뚜르르…"],["남자 (전화)","여, 여보세요… 여기 한강인데요… 사람이…"]],
+  p:"Extreme close-up of a man's trembling hand in a dark running jacket sleeve holding a smartphone to his ear for an emergency call at dawn. Cold blue-grey light, a faint breath of vapor, the grassy embankment and misty river blurred behind. The phone shows a plain dark call screen with no text."},
+ {t:"새벽의 다리",ingr:["1화_새벽의 다리(가로판)","마정희_한강의 밤","소품_베이지 하이힐"],
+  script:[["","대사 없음. 얇은 핏빛 테두리만 얹음"]],
+  p:"Use the horizontal legs ingredient image as the exact reference and recompose it vertically. Dawn, cold blue-grey light, streetlight switched off. "+LEGS+" Her ankles are bound together with a knotted black stocking. Quiet and ominous, no blood, no wounds, not sexualized."},
+ {t:"바람극장 입구",ingr:[],
+  script:[["자막","그날로부터 14일 전 (위쪽 큰 글씨)"],["자막","대학로, 지하 1층."],["간판","바람극장"]],
+  p:"Night street in Daehak-ro, Seoul. Narrow concrete stairs leading down to a small underground theater entrance. A warm lit sign board above the stairs, left completely blank. A small play poster on the wall beside it, blank. Wet pavement, a few soft bokeh lights. Empty street with no people at all, no chairs or furniture."},
+ {t:"입장 중인 객석",ingr:["장소_바람극장","이은재_1~3부 팬"],
+  script:[["자막","공연 시작 10분 전. 관객이 하나둘 들어온다."]],
+  p:"Theater auditorium seen from the stage, about half of the red seats empty, a few audience members in silhouette facing the stage. In the very back row on the left, next to the green exit door, one tall slender woman sits in deep shadow wearing a wine-colored scarf; her face is hidden in darkness."},
+ {t:"무대 위의 진우",ingr:["서진우_1부 무명","장소_바람극장"],
+  script:[["진우","그래도 나는, 이 무대 위에서만큼은 살아 있었다."]],
+  p:"Medium shot from the knees up, camera close to the stage at a slightly low angle. Jinwoo stands alone in a single warm spotlight falling from above, delivering a monologue, one hand slightly raised, eyes glistening with emotion, wearing a plain black shirt as a stage costume. He fills the middle of the frame and his face is clearly visible. Everything around him fades into darkness, and the dark area above his head stays empty."+JW},
+ {t:"눈물 한 줄",ingr:["서진우_1부 무명"],
+  script:[["","대사 없음"]],
+  p:"Extreme close-up of Jinwoo's face on stage in a warm spotlight, a single tear running down his cheek, eyes glistening, lips slightly parted, everything else in darkness."+JW},
+ {t:"쥐어지는 손",ingr:["이은재_1~3부 팬"],
+  script:[["","대사 없음"]],
+  p:"Close-up in a dark theater seat: a slender woman's long-fingered pale hands resting on her knees, gripping tightly so the knuckles turn white. The end of a wine-colored scarf hangs over her long black coat. Her face is out of frame. Faint warm stage light from the front."},
+ {t:"커튼콜",ingr:["서진우_1부 무명","장소_바람극장"],
+  script:[["효과음","짝… 짝…"],["자막","박수 소리가 객석보다 작았다."]],
+  p:"Curtain call. Jinwoo bows deeply at the center of the small stage under a warm spotlight, red velvet curtains on both sides, the light starting to dim. Seen from the audience, melancholic mood."+JW},
+ {t:"먼저 나가는 사람",ingr:["이은재_1~3부 팬","장소_바람극장"],
+  script:[["효과음","끼익…"]],
+  p:"Back view of a tall slender woman with long straight black hair in a long black coat walking out through the green-lit exit door at the back left of a small dark theater, while silhouetted audience members are still clapping. Her neck is bare, she is not wearing a scarf. Her face is not visible."},
+ {t:"분장실",ingr:["서진우_1부 무명","박태식_1~4부"],
+  script:[["태식","야 서진우, 오늘 그 대사 쩔었다."],["진우","서른 명 앞에서?"],["태식","서른 명이면 우리 기준 매진이지 ㅋㅋ"]],
+  p:"A cramped backstage dressing room. A mirror framed with round light bulbs, the top-left bulb burnt out. Jinwoo sits in front of the mirror wiping off stage makeup with a cotton pad, tired. Behind him in the doorway, Taesik in a beanie leans in, grinning widely with a thumbs-up. Warm yellow light. Keep the lower part of the frame simple and dark."+JW},
+ {t:"잔액 12,400원",ingr:["서진우_1부 무명"],
+  script:[["화면","입출금 통장 12,400원"],["자막","출연료는 카드값으로 다 나갔다. 월세는 석 달째 밀렸다."],["진우","태식아… 며칠만 재워줘."]],
+  p:"Close-up of a man's hand holding a smartphone at night, drawn with a light comedic webtoon touch to exaggerate how broke he is. His grey hoodie sleeve is comically worn out: big holes, loose dangling threads, a mismatched square patch sewn on crookedly, and a strip of silver duct tape holding the cuff together. The olive field jacket sleeve is faded and frayed. The phone is an old model with a cracked corner and a little tape on the back. The screen is flat and evenly lit, showing only one large plain light-grey rounded rectangle in the center, completely empty, nothing else on the screen. The phone is held up in one hand facing the viewer, almost straight, not tilted. Jinwoo stands behind the phone with a tired resigned face and a small comedic sweat drop. Anatomy must be correct: he has exactly two arms; only ONE arm is visible, his right arm raising the phone; his left arm is down at his side and out of frame. No extra arms, no extra sleeves. Dark blurred city lights behind."+JW},
+ {t:"밤거리 투샷",ingr:["서진우_1부 무명","박태식_1~4부"],
+  script:[["자막","서른두 살, 서진우. 아직은 무명."]],
+  p:"Night alley, a single warm streetlight on the left. Jinwoo in an olive field jacket and Taesik in a beanie walk away side by side, seen from behind, their long shadows stretching on the wet pavement. Quiet, lonely mood, dark empty night sky in the upper part of the frame."},
+ {t:"남의 집 소파",ingr:["서진우_1부 무명"],
+  script:[["자막","오늘 밤도, 남의 집 소파."]],
+  p:"A cramped messy studio apartment at night. Jinwoo, still in his olive field jacket over a grey hoodie, sleeps curled up on a small worn two-seat sofa that is too short for his long legs, his feet hanging off the end. Light comedic touch: one sock has a big hole with a toe poking out, and his hoodie has a crooked patch and loose threads. Dim streetlight through the window."+JW},
+ {t:"선생님",ingr:["서진우_1부 무명"],
+  script:[["화면","선생님 · 새 메시지 1"]],
+  p:"Close-up in the dark: a smartphone lying on a worn sofa cushion lights up with a notification, its glow falling on a sleeping man's hand in an olive jacket sleeve right beside it. The notification is a plain glowing card with no text."},
+ {t:"남겨진 머플러",ingr:["장소_바람극장"],
+  script:[["자막","맨 뒷줄, 왼쪽 자리."]],
+  p:"The same small theater after the show, all lights off except the faint green glow of the exit sign. Rows of empty red seats. On the back-row seat on the left, next to the exit door, a wine-colored scarf has been left draped over the seat back. Lonely, eerie mood. No people at all."},
+ {t:"또각",ingr:["마정희_한강의 밤","장소_한강 둑","소품_베이지 하이힐"],
+  script:[["효과음","또각"]],
+  p:"Night, the Han River embankment path under a single warm sodium streetlight. Low-angle close-up of a woman's foot in a beige patent stiletto heel and sheer black stocking stepping forward onto the path, the hem of a tight ivory dress and the edge of a camel trench coat just visible above. Her face and upper body are out of frame. Quiet, ominous."},
+ {t:"움찔",ingr:["4장 결과물(새벽의 다리 세로판)","마정희_한강의 밤"],
+  script:[["효과음","움찔"],["자막","그날까지 14일"],["자막","다음 화 · 대사 두 줄"]],
+  p:"Same framing and same legs as the dawn legs ingredient image, but at night under a single warm sodium streetlight. "+LEGS+" Her ankles are NOT bound. Her toes give a tiny twitch, shown with two small motion lines. Silent and tense, no blood, no wounds, not sexualized. The upper part of the frame is dark grass and night sky."}
+];
+const IMG={"장소_바람극장":"ref_theater","서진우_1부 무명":"ref_jinwoo1","이은재_1~3부 팬":"ref_eunjae_fan","박태식_1~4부":"ref_taesik","마정희_한강의 밤":"ref_junghee_river","4장 결과물(새벽의 다리 세로판)":"ref_legs_v","소품_베이지 하이힐":"ref_heel","장소_한강 둑":"ref_river","1화_새벽의 다리(가로판)":"ref_legs_h"};
+const DONE=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let done={};try{done=JSON.parse(localStorage.getItem("ep01done20")||"{}")}catch(_){}
+DONE.forEach(n=>{if(!C[n-1].me)done[n]=true});
+const flowN=C.filter(c=>!c.me).length;
+document.getElementById("cuts").innerHTML=C.map((c,i)=>{const n=i+1;
+  if(c.me)return `<article class="cut done" id="c${n}"><div class="head"><span class="no">${n}</span><h3>${c.t}</h3><span class="tag t-me">Claude 제작</span><span class="tag t-done">완성</span></div><div class="body"><div class="me">${esc(c.me)}</div></div></article>`;
+  const full=STYLE+" "+c.p+END;
+  return `<article class="cut${done[n]?" done":""}" id="c${n}"><div class="head"><span class="no">${n}</span><h3>${c.t}${c.first?" · 먼저 뽑기":""}</h3>${DONE.includes(n)?'<span class="tag t-done">완성</span>':'<span class="tag t-flow">Flow 3:4</span>'}<label class="done-l"><input type="checkbox" id="d${n}" data-n="${n}" ${done[n]?"checked":""}>완료</label></div>
+  <div class="body"><div><div class="lbl">각본 (식자팀이 얹을 글자)</div><div class="script">${c.script.map(s=>`<q data-w="${esc(s[0])}">${esc(s[1])}</q>`).join("")}</div></div>
+  <div><div class="lbl">함께 넣을 재료 · 이미지를 길게 눌러(PC는 우클릭) 저장한 뒤 Flow에 올리세요</div><div class="ingr">${c.ingr.length?c.ingr.map(x=>IMG[x]?`<figure class="ref"><img src="${IMG[x]}.jpg" alt="${esc(x)}" loading="lazy"><figcaption>${esc(x)}</figcaption></figure>`:`<span>${esc(x)}</span>`).join(""):"<span>없음 (프롬프트만)</span>"}</div></div>
+  <div><div class="lbl">Flow 프롬프트</div><div class="pbox"><pre id="p${n}">${esc(full)}</pre><button class="copy" type="button" data-t="p${n}">복사</button></div></div></div></article>`}).join("");
+function upd(){const k=C.filter((c,i)=>!c.me&&done[i+1]).length;document.getElementById("cnt").textContent=`완료 ${k} / ${flowN}`;document.getElementById("fill").style.width=(k/flowN*100)+"%"}
+document.addEventListener("change",e=>{const cb=e.target.closest("input[data-n]");if(!cb)return;done[cb.dataset.n]=cb.checked;cb.closest(".cut").classList.toggle("done",cb.checked);try{localStorage.setItem("ep01done20",JSON.stringify(done))}catch(_){}upd()});
+document.addEventListener("click",e=>{const b=e.target.closest("button.copy");if(!b)return;const el=document.getElementById(b.dataset.t);
+  const ok=()=>{b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1500)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="선택됨"};
+  try{navigator.clipboard.writeText(el.textContent).then(ok,sel)}catch(_){sel()}});
+upd();
+</script>

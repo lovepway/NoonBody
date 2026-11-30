@@ -1,0 +1,183 @@
+<title>첫번째 살인</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 세로 스크롤 웹툰 콘티 — 한 줄로 내려가는 컷, 컷마다 연출 메모 + 말풍선. 누아르 단일 다크 톤 */
+:root{
+  --ink:#0e0f12; --panel:#17181d; --panel2:#1f2027; --line:#2e3039;
+  --paper:#e9e6df; --mute:#9a9aa3; --blood:#b3262e; --sodium:#d9a441; --cold:#7fa3c9;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif KR",serif;
+  --body:"Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 80px}
+.wrap{max-width:680px;margin:0 auto}
+header.cover{padding-block:72px 48px;text-align:center;border-bottom:1px solid var(--line)}
+.cover .eyebrow{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,13vw,92px);line-height:1;margin:18px 0 10px;letter-spacing:-.01em}
+.cover h1 span{color:var(--blood)}
+.cover p{font-family:var(--serif);color:var(--mute);margin:0 auto;max-width:34em;text-wrap:balance}
+.logline{margin-top:28px;padding:18px 20px;border:1px solid var(--line);text-align:left;font-size:14px;color:var(--paper)}
+.logline b{color:var(--sodium);font-weight:500;letter-spacing:.08em;font-size:12px;display:block;margin-bottom:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-block:24px}
+nav.toc a{color:var(--mute);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--paper);border-color:var(--mute);outline:none}
+section.ep{padding-top:56px}
+.ep-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ep-no{font-family:var(--display);color:var(--blood);font-size:15px;letter-spacing:.1em;white-space:nowrap}
+.ep-head h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;line-height:1.2;text-wrap:balance}
+.ep-sum{color:var(--mute);font-size:13.5px;margin:-8px 0 26px}
+.cut{background:var(--panel);border:1px solid var(--line);margin-bottom:18px;display:grid;grid-template-columns:64px 1fr}
+.cut.flash{background:#1a1712;border-color:#3a3226}
+.cut .no{border-right:1px solid var(--line);padding:14px 0;text-align:center;font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px;letter-spacing:.05em}
+.cut .no strong{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:var(--paper);letter-spacing:0}
+.cut .body{padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.shot{font-size:11px;letter-spacing:.14em;color:var(--sodium)}
+.art{color:#c9c6bf;font-size:14px}
+.lines{display:flex;flex-direction:column;gap:8px}
+.l{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.who{font-size:12px;color:var(--mute);padding-top:7px;white-space:nowrap;min-width:3.5em}
+.bub{background:var(--paper);color:var(--ink);padding:7px 13px;border-radius:16px;font-weight:500;justify-self:start}
+.think .bub{background:transparent;color:var(--paper);border:1px dashed var(--mute);font-weight:400}
+.shout .bub{background:var(--paper);font-family:var(--display);font-weight:400;font-size:19px;border-radius:4px;letter-spacing:.02em}
+.news .bub{background:#0b1a2a;color:var(--cold);border-left:3px solid var(--cold);border-radius:2px;font-weight:400;font-size:14px}
+.narr{font-family:var(--serif);background:#000;color:var(--paper);padding:8px 14px;border:1px solid var(--line);align-self:flex-start;font-size:14px}
+.sfx{font-family:var(--display);color:var(--blood);font-size:22px;letter-spacing:.06em;transform:rotate(-2deg);align-self:flex-start}
+.note{font-size:12.5px;color:var(--sodium);border-top:1px dashed var(--line);padding-top:8px}
+.note::before{content:"연출 ▸ ";opacity:.7}
+.fade{text-align:center;color:var(--mute);font-family:var(--serif);letter-spacing:.4em;font-size:13px;padding:22px 0}
+.end{text-align:center;padding:60px 0 20px}
+.end .t{font-family:var(--display);font-size:clamp(34px,9vw,56px);color:var(--blood);line-height:1.1}
+.end .s{color:var(--mute);font-family:var(--serif);margin-top:10px}
+.memo{margin-top:64px;border:1px solid var(--line);padding:22px 20px;background:var(--panel2)}
+.memo h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 14px}
+.memo table{width:100%;border-collapse:collapse;font-size:13.5px}
+.memo td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.memo td:first-child{color:var(--sodium);white-space:nowrap;width:1%}
+.memo ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:8px}
+.tw{overflow-x:auto}
+@media (max-width:480px){.cut{grid-template-columns:48px 1fr}.cut .no strong{font-size:18px}.ep-head h2{font-size:24px}}
+</style>
+
+<div class="wrap">
+<header class="cover">
+  <div class="eyebrow">웹툰 시나리오 · 콘티 초안</div>
+  <h1>첫번째 <span>살인</span></h1>
+  <p>무명배우를 슈퍼스타로 만든 건, 그를 가장 사랑한 사람이었다.</p>
+  <div class="logline"><b>로그라인</b>연쇄살인 용의자로 몰렸다가 누명을 벗고 국민 스타가 된 무명배우. 2년 뒤 교도소에서 온 편지 한 통이, 그가 잊으려 했던 한강의 밤을 꺼낸다.</div>
+</header>
+<nav class="toc" id="toc"></nav>
+<div id="eps"></div>
+
+<div class="memo">
+  <h3>복선 회수표</h3>
+  <div class="tw"><table><tbody>
+    <tr><td>1화 부모님</td><td>공연 끝나기 전 말없이 나감 → 아들의 '스폰' 관계를 눈치챈 것. 5화 이후 회상에서 객석 뒤편의 그 여자와 부모님이 같은 컷에 잡혀 있었음을 보여주면 회수.</td></tr>
+    <tr><td>1화 갑자기 생긴 돈</td><td>금수저 오해 → 실제론 스폰서 아줌마의 돈. "아니야, 아니라니깐"이 진짜 부정이었음.</td></tr>
+    <tr><td>2화 첫 뉴스</td><td>한강 피해자 = 스폰서. 블랙박스가 사라진 건 사생팬이 배우를 지우려고 가져간 것.</td></tr>
+    <tr><td>피해자 공통점</td><td>30대 후반~40대 초반, 원피스·하이힐 = 스폰서와 같은 외형. 첫 살인을 '연쇄살인 중 하나'로 묻기 위한 패턴.</td></tr>
+    <tr><td>배우 동선</td><td>범행이 배우 알리바이 공백 시간에만 일어남 → 범인이 배우를 따라다닌 사생팬이라서.</td></tr>
+    <tr><td>3화 술집 여자</td><td>배우를 옹호하고 나가며 웃는 클로즈업 = 범인. 4화 자수 장면에서 같은 얼굴로 회수.</td></tr>
+    <tr><td>4화 범행 동기</td><td>"예쁜 여자가 질투나서" = 거짓 진술. 5화에서 진짜 동기(배우를 위해서)가 드러남.</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="memo">
+  <h3>작가 메모</h3>
+  <ul>
+    <li>범인의 "트랜스젠더라서 예쁜 여자를 질투했다"는 동기는 그대로 쓰면 성소수자를 살인 동기로 연결하는 클리셰로 읽혀 비판받기 쉽습니다. 이 콘티에서는 경찰과 언론이 받아쓰기 좋게 꾸민 <b>거짓 진술</b>로 처리했습니다. 5화에서 진짜 동기가 밝혀지면 반전도 한 번 더 생깁니다.</li>
+    <li>2화 전여친 피해자는 '범인이 배우를 용의자로 만들기 위해 고른 사람'이라는 점을 5화 면회에서 한 줄로 회수하면 범인의 계획성이 더 섬뜩해집니다.</li>
+    <li>엔딩 자막 "범인의 첫번째 살인"은 제목 회수입니다. 1화 첫 컷을 같은 한강 둑 실루엣으로 시작하면 수미상관이 됩니다.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+const EP=[
+{id:"ep1",no:"1화",title:"무명",sum:"잘생겼지만 무명인 연극배우. 어느 날부터 그의 주머니가 두둑해진다.",cuts:[
+ {shot:"와이드 · 소극장",art:"객석 60석짜리 소극장. 무대 위 조명 아래 배우(30대 초반, 눈에 띄게 잘생김). 객석은 반쯤 비어 있다.",items:[["narr","대학로. 연극판에선 조금 알려진 얼굴. 영화에선 대사 두 줄짜리 단역."]]},
+ {shot:"객석 뒤편 · 어두움",art:"맨 뒷줄 출입구 근처, 허름한 외투의 노부부가 아들을 바라본다. 표정이 굳어 있다.",items:[],note:"같은 컷 구석, 원피스에 하이힐을 신은 여자의 다리만 살짝 잡아둔다 (스폰서 복선)."},
+ {shot:"클로즈업 · 문",art:"커튼콜 직전, 노부부가 인사도 없이 문을 열고 나간다. 문틈으로 새는 무대 조명.",items:[["sfx","끼익…"]]},
+ {shot:"몽타주 3컷",art:"① 극단 동료 자취방 소파에서 자는 배우 ② 컵라면을 얻어먹는 배우 ③ 몇 주 뒤, 깔끔한 오피스텔 현관 비번을 누르는 배우. 새 코트.",items:[["narr","남의 집 소파를 전전하던 놈이, 어느 날 오피스텔로 이사를 갔다."]]},
+ {shot:"미디엄 · 고깃집",art:"극단 회식. 배우가 카드를 높이 든다.",items:[["shout","배우","오늘은 내가 쏜다!!"],["say","동료들","오오오오?!"]]},
+ {shot:"와이드 · 룸 술집",art:"2차. 화려한 조명의 룸. 양주병이 늘어서 있다. 모두 취기가 오름.",items:[["say","친구1","야~ 너 돈 어디서 났냐?"],["say","배우","아니야, 아니야… 내가 너무 얻어먹고 신세만 진 것 같아서…"],["say","친구1","뭐야 그래서 어디서 났냐고 돈~"],["say","배우","아 됐어, 그냥 놀아!!!"]]},
+ {shot:"클로즈업 · 배우 (취함)",art:"잔을 내려다보는 배우. 웃고 있지만 눈은 웃지 않는다.",items:[["say","배우","부모님이… 너무 반대만 하셨는데…"]],note:"배우는 '연기 반대'가 아니라 다른 걸 말하려다 멈춘다. 독자는 아직 모름."},
+ {shot:"투샷",art:"친구가 배우 어깨에 팔을 두르고 흔든다.",items:[["say","친구1","근데 허락하셨다!? 와 이 새끼 금수저였네! 거지 코스프레 미친놈 ㅋㅋㅋ"],["say","배우","아니야, 아니라니깐~!"]]}
+]},
+{id:"ep2",no:"2화",title:"스타킹",sum:"한강에서 시작된 연쇄살인. 피해자들은 이상하게도 배우의 동선 위에 있다.",cuts:[
+ {shot:"TV 화면",art:"뉴스 속보 자막. 앵커.",items:[["news","앵커","긴급 뉴스입니다. 한강에서 30대 후반으로 추정되는 여성이 스타킹으로 손발이 묶여 살해된 채 발견됐습니다."],["news","앵커","인근 차량의 블랙박스 영상까지 사라져 수사에 난항을…"]]},
+ {shot:"페이드아웃",art:"화면이 검게 꺼진다.",items:[]},
+ {shot:"몽타주 · 지도",art:"서울 지도 위 붉은 점들. 각 점마다 원피스, 하이힐, 스타킹에 묶인 손발, 둔기 흔적 (직접 묘사는 피하고 실루엣·소품 위주).",items:[["narr","30대 중후반~40대 초반. 원피스, 하이힐. 스타킹으로 묶인 손발. 머리의 둔기 흔적."]],note:"점들이 배우의 동선(극장, 촬영장, 술집)과 겹치는 걸 독자만 알아챌 수 있게 작은 아이콘으로."},
+ {shot:"미디엄 · 포장마차",art:"며칠 뒤 친구들과 술자리.",items:[["say","친구1","야 너 스타킹 연쇄살인 알아?"],["say","친구2","어어 알지. 미시에 이쁘고 잘나가는 여자들만 죽인다며?"],["say","친구1","그 두 번째 여자 죽은 날, 우리 그 동네서 술 먹었잖아. 와 온몸에 소름이…"]]},
+ {shot:"클로즈업 · 배우",art:"잔을 탁 내려놓는다. 살짝 굳은 얼굴.",items:[["say","배우","아 술맛 떨어지게 뭔 살인사건이야. 그냥 마셔~ 자!"]]},
+ {shot:"TV 화면",art:"또 다른 속보. 피해자 사진이 모자이크된 채 뜬다.",items:[["news","앵커","네 번째 피해자는 30대 여성 ○○○ 씨로…"]]},
+ {shot:"클로즈업 · 휴대폰",art:"친구들 단톡방. 뉴스 링크.",items:[["say","친구2","야… 이거 걔 전여친 아니냐"],["say","친구1","미친… 그 새끼 범인 맞나 봐"],["say","친구3","내 그럴 줄 알았어"]]}
+]},
+{id:"ep3",no:"3화",title:"용의자",sum:"모든 사건이 배우의 알리바이 공백에만 일어났다. 대한민국이 한 사람을 이야기하기 시작한다.",cuts:[
+ {shot:"클로즈업 · 휴대폰 화면",art:"모르는 번호. 오피스텔 침대에서 받는 배우.",items:[["say","형사(전화)","○○○ 씨 되시죠? 서울○○경찰서입니다."]]},
+ {shot:"취조실 · 하이앵글",art:"형광등. 책상 위 사진들. 형사 둘.",items:[["shout","형사","아니 그래서! 거길 그때 왜 갔냐고~"],["say","배우","친구들이랑 술 마시고… 혼자 걸었어요. 그게 다예요."]],note:"형사가 사건 시각표를 펼치면, 전부 '친구들과 헤어진 직후'다."},
+ {shot:"신문·포털 몽타주",art:"헤드라인이 겹겹이 쌓인다. 배우의 단역 스틸컷이 기사 썸네일로 쓰인다.",items:[["news","헤드라인","'스타킹 연쇄살인' 유력 용의자는 30대 무명배우"],["news","헤드라인","전 여자친구도 피해자… 극단 동료 \"평소 음흉했다\""]]},
+ {shot:"와이드 · 술집",art:"시끄러운 호프집. 옆 테이블 남자들이 TV 뉴스를 보며 떠든다.",items:[["say","손님1","저럴 줄 알았어. 얼굴 봐, 음흉하게 생겼잖아."],["say","손님2","배우라더니 연기도 못 하고 사람이나 죽이고 ㅋㅋ"]]},
+ {shot:"미디엄 · 여자",art:"구석 테이블. 친구들과 앉아 있던 키 큰 여자가 잔을 탁 내려놓는다.",items:[["say","여자","당신들이 뭘 안다고 그래요? 그 사람 그런 사람 아니에요."],["say","손님1","뭐야, 아는 사이야?"],["say","여자","…씨발, 술맛 떨어져."]]},
+ {shot:"익스트림 클로즈업",art:"문을 나서며 고개를 살짝 돌린 여자의 입꼬리. 아주 미세한 웃음.",items:[],note:"얼굴 전체를 보여주지 말 것. 입술과 턱선만. 4화 자수 장면에서 같은 앵글로 회수."},
+ {shot:"와이드 · 플래시",art:"호송버스에서 내리는 배우. 기자들의 플래시가 터진다.",items:[["sfx","찰칵 찰칵 찰칵"],["say","배우","저는 절대 범인이 아닙니다. 너무 억울합니다."],["say","배우","하지만… 조사는 최대한 성실히 받겠습니다."]]}
+]},
+{id:"ep4",no:"4화",title:"자수",sum:"한 건의 살인이 더. 그리고 진짜 범인이 걸어 들어온다.",cuts:[
+ {shot:"취조실",art:"지친 배우. 형사가 서류를 내려놓으려는데 문이 벌컥 열린다.",items:[["say","후배 형사","선배님! 또 터졌습니다. 같은 수법이에요."],["think","형사","(이 자식은 여기 있었는데…?)"]]},
+ {shot:"경찰서 민원실 · 로우앵글",art:"하이힐 소리. 3화의 그 여자가 접수대 앞에 선다.",items:[["sfx","또각, 또각"],["say","여자","스타킹 사건이요. 제가 했어요."]],note:"3화 익스트림 클로즈업과 같은 앵글의 입꼬리로 시작해서 얼굴 전체로 줌아웃."},
+ {shot:"취조실 2",art:"차분한 범인. 형사들이 오히려 당황.",items:[["say","범인","저는 트랜스젠더예요. 예쁘고 잘나가는 여자들을 보면 질투가 나서 죽이고 싶었어요. 가진 돈도 가져갔고요."]],note:"너무 매끄럽게, 외운 대사처럼. 형사 한 명만 미심쩍은 표정을 짓는다 (거짓 진술 복선)."},
+ {shot:"와이드 · 기자회견",art:"무혐의로 풀려난 배우. 수척하지만 단정하다. 플래시.",items:[["say","배우","저를 믿어주신 분들께… 감사합니다."]]},
+ {shot:"몽타주 · 미담",art:"SNS 캡처들: 보육원 봉사 사진, 단역 시절 스태프에게 밥 산 이야기, 길고양이 사료.",items:[["news","헤드라인","누명 쓴 무명배우, 알고 보니 '숨은 천사'"],["news","댓글","우리가 미안해요 ㅠㅠ / 얼굴도 잘생겼는데 마음씨까지"]]},
+ {shot:"토크쇼 세트",art:"밝은 조명. MC와 배우. 방청객 박수.",items:[["say","MC","정말 힘드셨죠?"],["say","배우","배우로도 안 풀리던 때에 범인으로까지 몰리니까… 진짜 죽고 싶더라고요."]]},
+ {shot:"몽타주 · 상승",art:"광고판, 영화 포스터 주연, 레드카펫. 배우의 얼굴이 점점 커진다.",items:[["narr","그는 초특급 슈퍼스타가 되었다."]]},
+ {shot:"법정",art:"피고인석의 범인. 판결 순간, 방청석 쪽으로 시선을 돌리지만 배우는 없다.",items:[["say","판사","피고인을 무기징역에 처한다."]]}
+]},
+{id:"ep5",no:"5화",title:"면회",sum:"2년 뒤. 교도소에서 온 등기 한 통.",cuts:[
+ {shot:"와이드 · 펜트하우스",art:"한강이 내려다보이는 통유리. 샤워를 마친 배우가 가운만 걸치고 나온다. 역광에 빛나는 몸.",items:[["narr","2년 후."]],note:"창밖 한강을 배경으로 크게 잡는다. 마지막 회상과 같은 강."},
+ {shot:"클로즈업 · 봉투",art:"현관 앞 등기우편. 발신지: ○○교도소.",items:[["think","배우","…뭐지."]]},
+ {shot:"클로즈업 · 눈",art:"편지를 읽는 배우의 눈동자가 흔들린다. 편지 내용은 보여주지 않는다.",items:[]},
+ {shot:"액션",art:"허겁지겁 옷을 걸치고, 지하주차장의 포르쉐에 올라탄다. 급발진.",items:[["sfx","부아아앙—"]]},
+ {shot:"접견실 · 유리벽",art:"유리를 사이에 두고 마주 앉은 두 사람. 범인은 화장기 없는 얼굴로 환하게 웃는다.",items:[["say","범인","드디어 와주셨네요. 저, 오빠 1호 팬이에요. 소극장 첫 공연부터 다 봤어요."],["say","범인","오빠를 부자로 만들어 주고 싶었어요. 모두가 오빠 얼굴을 알게 하고 싶었어요."]]},
+ {shot:"클로즈업 · 배우 (분노)",art:"수화기를 쥔 손이 하얗게 질린다.",items:[["shout","배우","미쳤어? 그래서 사람을 죽여? 내 주변 사람들을?!"],["say","배우","…당신, 두 번 다시 보고 싶지 않아."]]},
+ {shot:"와이드",art:"배우가 의자를 박차고 일어나 문 쪽으로 걸어간다. 등 뒤로 범인의 목소리.",items:[["say","범인","한강."],["say","범인","…그 여자."]]},
+ {shot:"클로즈업 · 정지",art:"문고리를 잡은 배우의 손이 멈춘다.",items:[]},
+ {shot:"와이드 · 하이앵글",art:"배우가 무릎을 꿇고 무너져 운다. 화면이 서서히 흐려진다.",items:[]}
+]},
+{id:"ep6",no:"에필로그",title:"2년 6개월 전",sum:"그날 한강에서 무슨 일이 있었나.",flash:true,cuts:[
+ {shot:"회상 · 세피아",art:"소극장 분장실. 고급 원피스의 40대 여자가 배우에게 봉투를 건넨다. 따뜻한 미소.",items:[["narr","돈도 없고 거지 같던 시절. 선의라고 믿었던 사람."]]},
+ {shot:"몽타주",art:"용돈 봉투, 오피스텔 계약서, 그녀의 집 현관. 그녀의 손이 배우의 허벅지 위에 놓인다.",items:[["think","배우","(…이건 아니잖아.)"]],note:"1화 오피스텔·회식 돈의 출처가 여기서 회수된다."},
+ {shot:"야간 · 한강 둑",art:"가로등 하나. 다투는 두 사람.",items:[["say","여자","내가 너한테 해준 게 얼만데! 이제 와서?"],["say","배우","놔요! 그만하라고요!"]]},
+ {shot:"액션",art:"팔을 붙잡는 여자를 배우가 뿌리친다. 하이힐이 미끄러진다.",items:[["sfx","툭—"]]},
+ {shot:"하이앵글",art:"둑 아래로 굴러떨어진 여자. 미동이 없다. 배우가 얼어붙었다가, 뒤돌아 도망친다.",items:[]},
+ {shot:"롱샷 · 나무 그늘",art:"멀리서 모든 걸 지켜본 인물. 후드 아래, 3화의 그 입꼬리.",items:[]},
+ {shot:"둑 아래",art:"사생팬이 내려간다. 여자의 손가락이 꿈틀한다. 살아 있다.",items:[["say","여자","…살려…"]]},
+ {shot:"클로즈업",art:"사생팬이 자신의 스타킹을 천천히 벗는다. 그 뒤 컷은 암전.",items:[],note:"살해 장면 자체는 그리지 않는다. 스타킹과 암전만으로 충분하다."},
+ {shot:"클로즈업 · 차량",art:"근처에 세워진 차. 사생팬이 블랙박스를 떼어낸다.",items:[],note:"2화 '블랙박스 영상도 사라져' 회수."}
+]}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let n=0,html="",toc="";
+for(const e of EP){
+  toc+=`<a href="#${e.id}">${e.no} ${e.title}</a>`;
+  html+=`<section class="ep" id="${e.id}"><div class="ep-head"><span class="ep-no">${e.no}</span><h2>${e.title}</h2></div><p class="ep-sum">${e.sum}</p>`;
+  for(const c of e.cuts){
+    n++;
+    let it="";
+    const lines=[];
+    for(const x of c.items){
+      if(x[0]==="narr") it+=`<div class="narr">${esc(x[1])}</div>`;
+      else if(x[0]==="sfx") it+=`<div class="sfx">${esc(x[1])}</div>`;
+      else lines.push(`<div class="l ${x[0]}"><span class="who">${esc(x[1])}</span><span class="bub">${esc(x[2])}</span></div>`);
+    }
+    if(lines.length) it+=`<div class="lines">${lines.join("")}</div>`;
+    html+=`<div class="cut${e.flash?" flash":""}"><div class="no">CUT<strong>${String(n).padStart(2,"0")}</strong></div><div class="body"><div class="shot">${c.shot}</div><div class="art">${esc(c.art)}</div>${it}${c.note?`<div class="note">${esc(c.note)}</div>`:""}</div></div>`;
+  }
+  html+=`</section>`;
+  if(e.id==="ep5") html+=`<div class="fade">· · · 흐려짐 · · ·</div>`;
+}
+html+=`<div class="end"><div class="t">범인의 첫번째 살인</div><div class="s">— 끝 —</div></div>`;
+document.getElementById("eps").innerHTML=html;
+document.getElementById("toc").innerHTML=toc;
+</script>

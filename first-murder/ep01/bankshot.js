@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.cwd()+'/bankui.html');await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);await p.locator('#u').screenshot({path:'bankui.png'});await b.close()})();

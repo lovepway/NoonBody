@@ -1,0 +1,200 @@
+<title>3화 작화 지시서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono&display=swap">
+<style>
+/* Layout: 작화팀 지시서. 상단 진행률 → 장별 카드(각본 대사 / 프롬프트 복사 / 넣을 재료 / 완료 체크) */
+:root{
+  --ink:#0e0f12; --panel:#17181d; --panel2:#1f2027; --line:#2e3039; --paper:#e9e6df; --mute:#9a9aa3;
+  --blood:#b3262e; --sodium:#d9a441; --cold:#7fa3c9; --ok:#7fb38a;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif; --body:"Noto Sans KR",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-block:44px 20px}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,8vw,48px);margin:10px 0 6px;line-height:1.1}
+h1 span{color:var(--blood)}
+header p{margin:0;color:var(--mute);font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--blood);width:0;transition:width .3s}
+.bar span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:22px 0}
+.guide div{background:var(--panel);border:1px solid var(--line);padding:12px 14px;font-size:13.5px;min-width:0}
+.guide b{display:block;color:var(--sodium);font-size:12px;letter-spacing:.08em;font-weight:500;margin-bottom:2px}
+.cut{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.cut.done{opacity:.5}
+.head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.no{font-family:var(--display);font-size:24px;color:var(--blood);font-variant-numeric:tabular-nums;min-width:2ch}
+.head h3{margin:0;font-size:16px;flex:1;min-width:0}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.t-flow{color:var(--cold)} .t-done{color:var(--ok)}
+.ref{margin:0;width:150px;max-width:46%;background:var(--panel2);border:1px solid var(--line)}
+.ref img{display:block;width:100%;height:110px;object-fit:cover}
+.ref figcaption{font-size:11.5px;padding:4px 6px;color:var(--paper)} .t-me{color:var(--mute)}
+.done-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);cursor:pointer}
+.done-l input{width:18px;height:18px;accent-color:var(--blood)}
+.body{padding:12px 14px;display:grid;gap:10px}
+.lbl{font-size:11.5px;letter-spacing:.1em;color:var(--mute);margin-bottom:2px}
+.script{font-size:14px}
+.script q{display:block;quotes:none;color:var(--paper)}
+.script q::before{content:attr(data-w) "  ";color:var(--mute);font-size:12.5px}
+.ingr{display:flex;flex-wrap:wrap;gap:6px}
+.ingr span{font-size:12.5px;background:var(--panel2);border:1px solid var(--line);padding:2px 8px}
+.pbox{display:flex;gap:8px;align-items:flex-start}
+.pbox pre{flex:1;min-width:0;margin:0;font-family:var(--mono);font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:#0a0b0d;border:1px solid var(--line);padding:10px 12px;color:#c9c6bf;max-height:9.5em;overflow:auto}
+button.copy{flex:none;background:transparent;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:12.5px;padding:6px 10px;cursor:pointer}
+button.copy:hover,button.copy:focus-visible{color:var(--paper);border-color:var(--mute);outline:none}
+.me{font-size:13.5px;color:var(--mute)}
+.chk{background:var(--panel2);border-left:3px solid var(--sodium);padding:8px 12px}
+.chk ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:2px}
+.after{margin-top:28px;border:1px solid var(--line);background:var(--panel2);padding:18px}
+.after h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 8px}
+.after ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.conti{display:block;width:100%;max-width:260px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);background:#000}
+.vbtn{flex:none;background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+#cuts.swipe{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;overscroll-behavior-x:contain}
+#cuts.swipe::-webkit-scrollbar{display:none}
+#cuts.swipe .cut{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-bottom:0}
+.snav{display:none;justify-content:space-between;align-items:center;margin:10px 0 14px}
+.swipe-on .snav{display:flex}
+.snav button{background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.snav button:disabled{opacity:.35}
+.snav span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">작화팀 지시서 · 3화 「객석 맨 뒷줄」 · 인스타 4:5 20장</div>
+  <h1>첫번째 <span>살인</span> 3화</h1>
+  <p><b>3화는 20장 모두 Flow로 뽑아요.</b> 카드마다 그림 확인 칸과 비교해서 빠진 게 없으면 올려주세요. 후보는 고르지 말고 전부 장 번호와 함께 올려주시면 Claude가 골라 조립해요.</p>
+</header>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><button class="vbtn" id="vmode" type="button">세로로 보기</button><span id="cnt"></span></div>
+
+<div class="guide">
+  <div><b>비율</b>모두 3:4 세로. 위아래만 살짝 잘라 4:5로 맞춰요.</div>
+  <div><b>부모님 재료</b>부모님 시트가 확정됐어요. 부모님이 나오는 장에는 '부모님_아버지', '부모님_엄마' 시트를 넣어요. 한 명만 나오는 장은 그 사람 시트만 넣어요.</div>
+  <div><b>그림 확인 칸</b>노란 줄 칸의 항목이 다 보이면 OK, 하나라도 없으면 다시 뽑기. 점·워터마크·간판 글자는 Claude가 고쳐요.</div>
+  <div><b>재료는 적힌 것만</b>'그림체' 재료는 넣지 않아요. 18장의 정희는 몸 시트 대신 손만 자른 '정희_반지 손' 재료를 써요.</div>
+  <div><b>막히면</b>그대로 장 번호만 알려주세요. 표현을 바꾸거나 Claude가 직접 만들어요.</div>
+</div>
+
+<div class="snav"><button id="sprev" type="button">‹ 이전</button><span id="scnt">1 / 20</span><button id="snext" type="button">다음 ›</button></div>
+<div id="cuts"></div>
+
+<div class="after">
+  <h2>올려주신 다음엔</h2>
+  <ol>
+    <li>검수팀: 점 위치, 의상, 와인색, 엉터리 글자, 얼굴 일관성 확인. 문제 있는 장만 수정 프롬프트로 다시 요청</li>
+    <li>식자·편집팀: 말풍선, 효과음, 자막, 제목을 얹고 4:5로 잘라 2화 20장 완성</li>
+    <li>게시글 문구와 해시태그 작성</li>
+    <li>대표님 검토: 완성본 페이지에서 장마다 댓글로 피드백</li>
+  </ol>
+</div>
+</div>
+
+<script>
+const STYLE="Modern Korean manhwa webtoon style, clean confident lineart, glossy soft-gradient cel shading with skin highlights, rich colors with moody neon accent lighting, glamorous sensual noir mood, simple uncluttered background with only a few key elements, soft blur or flat color areas.";
+const PLAIN="Modern Korean webtoon style, clean confident lineart, soft cel shading, muted cinematic colors with warm and dark tones, simple uncluttered background.";
+const END=" No brand logos on clothes, shoes or objects. Full-bleed vertical 3:4 illustration that fills the entire frame edge to edge: no borders, no white margins, no panel frame, no letterbox bars. No text, no letters, no signs, no watermark. Keep every character exactly as in the ingredient images: same face, hair, outfit and art style.";
+const JW=" Jinwoo has only one small mole directly under his right eye, and absolutely no other moles, spots or marks on his chin, cheeks, jaw or anywhere else on his face.";
+const LEGS="In tall grass on the slope of a lonely Han River embankment lies a woman, shown only from the hem of her tight-fitting ivory bodycon dress down to her feet; her face and upper body are out of frame. Her legs wear sheer black 15-denier stockings with skin tone faintly showing through. A beige patent stiletto heel is still on one foot; the other heel has come off and lies nearby in the grass.";
+const C=[
+ {t:"표지",chk:["뒷줄 통로 쪽에서 앞을 바라보는 시점","모든 좌석이 버스 앞쪽(운전석)을 향함","창문은 화면 오른쪽 옆면에 길게","창밖으로 새벽 시골 풍경(사과 과수원, 낮은 산)","바로 앞줄 창가 좌석 위에 꽃무늬 보자기","사람 없음, 위쪽이 어두워 제목 자리가 있음"],ingr:[],
+  script:[["자막","첫번째 살인 (제목)"],["자막","3화 · 객석 맨 뒷줄"]],
+  p:"Inside an empty express bus at dawn, viewed from the aisle seat in the row behind, looking forward over the backs of the seats toward the front of the bus. All seats face forward toward the driver, in rows one behind another. The large side window is on the right side of the frame, running along the bus, with misty countryside, apple orchards and low mountains passing by in soft blue and peach dawn light. In the row just ahead, on the window seat, a colorful floral cloth bundle (bojagi) sits on the seat cushion, partly visible over the armrest. No people. The upper part of the frame is the dark bus ceiling."},
+ {t:"과수원의 새벽",chk:["사과나무가 있는 시골집 마당, 새벽빛","회색 점퍼의 아버지가 사과 상자를 들고 있음","툇마루에 꽃무늬 보자기 보따리","엄마는 안 나와도 됨"],ingr:["부모님_아버지"],
+  script:[["자막","충북 괴산. 새벽 다섯 시."]],
+  p:"A small apple orchard farmhouse yard in the Korean countryside at dawn, soft blue and peach sky, apple trees with red apples. The father from the ingredient sheet, in his grey jacket, carries a wooden box of red apples across the yard. On the wooden porch of the house sits a colorful floral cloth bundle. Peaceful, quiet morning."},
+ {t:"한 번은 가봐야죠",chk:["2장과 같은 집의 툇마루, 새벽빛","아버지는 툇마루 끝에 걸터앉아 발을 바깥 댓돌(넓적한 돌) 위에 두고 신발 끈을 맴","신발은 바깥 댓돌 위에만 (마루·방 안에는 신발 없음)","엄마는 마루 위에 양말 차림으로 서서 아버지 등 뒤에서 말을 검","엄마가 안은 보자기가 표지와 같음: 짙은 녹색 바탕, 분홍·주황 꽃, 주황 매듭","아버지는 등을 돌린 채, 엄마 얼굴이 보임"],ingr:["부모님_아버지","부모님_엄마","소품_보자기"],
+  script:[["엄마","진우 공연이 이번 주래요. 한 번은 가봐야죠."]],
+  p:"Early morning at the same small rural Korean farmhouse with an apple orchard, soft blue and peach dawn light. The father sits on the edge of the raised wooden porch (maru) facing outward toward the yard, his feet resting on the wide flat stone step on the ground below, bending down to tie the laces of his brown boots, shoulders stiff, facing away from his wife. Behind him the mother stands on the wooden porch in socks, holding the cloth bundle from the ingredient image against her chest and speaking gently toward his back. The bundle is a dark green cloth with pink and orange flowers, tied on top with an orange knot. Shoes are only on the stone step outside, never on the wooden floor. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"배우는 무슨",chk:["아버지 옆얼굴 클로즈업","굳게 다문 입, 눈은 아래","쓸쓸한 아침빛"],ingr:["부모님_아버지"],
+  script:[["아버지 (작게)","…배우는 무슨."]],
+  p:"Close-up of the elderly father's weathered profile in soft morning window light, eyes lowered, mouth tightly closed, a complicated stubborn expression. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"고속버스",chk:["버스 안 나란히 앉은 노부부","엄마 무릎 위 보자기 보따리","아버지는 창밖을 봄"],ingr:["부모님_아버지","부모님_엄마","소품_보자기"],
+  script:[["자막","서울행 고속버스."]],
+  p:"Inside an express bus during the day. The elderly couple sit side by side; the mother holds the cloth food bundle from the ingredient image on her lap (dark green cloth with pink and orange flowers, orange knot on top) and smiles a little, the father looks out the window with arms crossed. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"대학로 미아",chk:["밤의 대학로 골목","엄마가 휴대폰을 팔 길이만큼 멀리 들고 눈을 찌푸림","아버지는 옆에서 두리번","간판 글자 없음"],ingr:["부모님_아버지","부모님_엄마"],
+  script:[["엄마","여기가 맞나…"]],
+  p:"A busy narrow street in Daehak-ro, Seoul at night, neon bokeh. The elderly mother holds a smartphone at arm's length, squinting at a map on it; the father stands beside her looking around, a little lost and out of place. Light comedic touch. No readable signs. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"아들 이름",chk:["극장 앞 공연 포스터","엄마 손가락이 포스터 아래쪽 작은 글씨를 짚음","엄마의 뿌듯한 옆얼굴","포스터 글자는 비어 있어도 됨(Claude가 넣음)"],ingr:["부모님_아버지","부모님_엄마","장소_바람극장"],
+  script:[["엄마","여기 있네, 우리 아들 이름."]],
+  p:"In front of a small theater entrance at night, a play poster on the wall with blank areas and no readable text. The elderly mother's finger touches a spot near the bottom of the poster; her profile shows a proud, moved smile. Warm sign light. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"두 장이요",chk:["작은 매표소 창구","아버지 손이 낡은 지갑에서 꼬깃한 지폐를 꺼냄","얼굴은 안 나와도 됨"],ingr:["부모님_아버지"],
+  script:[["아버지","두 장이요."]],
+  p:"Close-up at a small theater ticket window: an old man's rough, sun-tanned hand takes a crumpled green banknote out of a worn brown leather wallet and slides it toward the window. Warm dim light."},
+ {t:"객석 꽤 찼다",chk:["1화와 같은 분장실(전구 거울, 왼쪽 위 전구 하나 꺼짐)","태식이 문가에서 들뜬 얼굴","진우는 거울 앞에서 무대 의상(검은 티셔츠)"],ingr:["서진우_무대 의상(1화 7장)","박태식_1~4부"],
+  script:[["태식","야, 오늘 객석 꽤 찼다?"]],
+  p:"A cramped backstage dressing room with a mirror framed by round bulbs, the top-left bulb burnt out. Jinwoo in a plain black t-shirt sits at the mirror; Taesik in a beanie leans in the doorway grinning excitedly. Warm yellow light."+JW},
+ {t:"공연 시작",chk:["진우 얼굴·머리가 기준 시트와 같음 (앞머리가 눈썹을 덮는 덥수룩한 흑발, 가르마 없음)","무대 바닥 위에 서 있음 (무대 앞 객석 쪽이 아님)","객석에서 무대를 바라보는 시점","진우 뒤에는 어두운 무대 벽과 검은 막만 (객석·비상구가 진우 뒤에 보이면 안 됨)","검은 티셔츠의 진우가 스포트라이트 아래 혼자 연기","눈물 없음, 차분하게 집중한 얼굴 (공연 막 시작)"],ingr:["서진우_무대 의상(1화 7장)","서진우_1부 무명"],
+  script:[["","대사 없음"]],
+  p:"A small black-box theater stage seen from the audience seats. A single warm spotlight from above. Jinwoo in a plain black t-shirt stands alone in the light at center stage, beginning a monologue with one hand raised, calm and focused, dry eyes, no tears. Behind him there is only the dark back wall of the stage and a black curtain. No audience seats, no exit sign and no doors behind him. Everything else is dark. Medium-wide shot. He stands ON the wooden stage floor, not in front of the stage. His face and hair must match the ingredient images exactly: the same handsome young man, slightly messy jet-black hair with thick bangs falling over his eyebrows, no side part, no slicked-back or styled hair."+JW},
+ {t:"맨 뒷줄 (합성용 재료)",chk:["부모님이 둘 다 정면(카메라)을 똑바로 봄: 얼굴·어깨·몸이 모두 정면","극장 의자에 나란히 앉아 무대를 보는 차분한 표정","뒤는 아무것도 없는 어두운 단색 벽 (사람·의자 줄 없음)","가슴까지 보이는 구도, 둘 사이 간격 조금"],ingr:["부모님_아버지","부모님_엄마"],
+  script:[["","대사 없음 · Claude가 1화 7장 객석 맨 뒷줄에 합성"]],
+  p:"The elderly couple from the ingredient sheets sit side by side in red theater seats in a dark theater, both facing straight toward the viewer with their faces, shoulders and bodies turned fully to the front, looking straight ahead at the stage with calm, attentive expressions. Soft warm light from the front lights their faces. Behind them is only a plain dark wall, with no other people and no other rows of seats. Framed from the head down to the chest, with a little space between them. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"엄마?",chk:["진우 눈 부분 클로즈업","동공이 커진 놀란 눈","무대 조명 빛"],ingr:["서진우_무대 의상(1화 7장)"],
+  script:[["진우","…엄마?"]],
+  p:"Extreme close-up of Jinwoo's eyes on stage under a warm spotlight, pupils widening in shock, a bead of sweat at his temple."+JW},
+ {t:"정적",chk:["무대 위 굳어버린 진우","입이 반쯤 열린 채 멈춤","조명만 비춤"],ingr:["서진우_무대 의상(1화 7장)","장소_바람극장"],
+  script:[["효과음","……"]],
+  p:"Wide shot of the small stage: Jinwoo in a plain black t-shirt stands frozen in the spotlight with his mouth half open, his raised hand stopped mid-gesture. Silence and tension. The audience is dark."+JW},
+ {t:"쥐어지는 손",me:"Flow에서 막혀 Claude가 1화 10장 그림을 다시 손봐서 완성 (뽑지 않아도 돼요)."},
+ {t:"엄마와 아버지",chk:["객석의 엄마: 두 손 모아 기도하듯","옆의 아버지: 팔짱, 굳은 얼굴","무대 빛이 얼굴에 비침"],ingr:["부모님_아버지","부모님_엄마"],
+  script:[["","대사 없음"]],
+  p:"In the dark theater audience, the elderly mother presses her hands together in front of her mouth as if praying, eyes worried; beside her the father sits with arms crossed and a stiff, unreadable face. Faint warm light from the stage on their faces. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"다시 대사",chk:["숨을 고르고 다시 연기하는 진우","눈에 물기, 단단해진 표정","스포트라이트"],ingr:["서진우_무대 의상(1화 7장)","장소_바람극장"],
+  script:[["진우","그래도 나는, 이 무대 위에서만큼은…"]],
+  p:"Medium shot of Jinwoo on stage in a plain black t-shirt under the spotlight, taking a deep breath and continuing his monologue, eyes glistening but determined, hand slowly rising again."+JW},
+ {t:"아버지의 눈",chk:["아버지 눈 부분 클로즈업","아주 잠깐 흔들리는 눈빛","눈가 주름"],ingr:["부모님_아버지"],
+  script:[["","대사 없음"]],
+  p:"Extreme close-up of the elderly father's eyes in the dark theater, deep wrinkles, the eyes softening and wavering for a brief moment, reflecting the stage light. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"문이 열린다",chk:["극장 뒤쪽 출입문이 살짝 열리고 따뜻한 빛줄기","문틈 바닥에 베이지 구두와 아이보리 원피스 밑단 (발목 아래만)","얼굴·상체는 화면 밖","반지 낀 손은 Claude가 작은 칸으로 붙임 (안 나와도 됨)","※ A부터 시도, 막히면 B → C 순서"],ingr:[],
+  script:[["","대사 없음"]],
+  plain:true,
+  p:"Eye-level view of the back entrance of a small, dark theater auditorium during a performance. The door at the back is partly open and a strip of warm lobby light falls across the dark floor. A late-arriving guest is stepping in: only her beige pumps and the hem of a long ivory dress are visible in the light at the doorway; the rest of her is outside the frame. Quiet, mysterious atmosphere.",
+  alts:[["B · 사람 없이 문과 빛만","Eye-level view of the back entrance of a small, dark theater auditorium. The door at the back is partly open and a long strip of warm golden lobby light falls across the dark floor and the last row of red seats. A pair of beige pumps stands on the floor in the light at the doorway. No people. Quiet, mysterious atmosphere."],
+        ["C · 문만 (구두는 Claude가 합성)","Eye-level view of the back entrance of a small, dark theater auditorium. The door at the back is partly open and a long strip of warm golden lobby light falls across the dark floor and the last row of red seats. No people. Quiet, mysterious atmosphere."]]},
+ {t:"또각",chk:["객석의 아버지가 뒤쪽 출입문 쪽으로 고개를 돌림","의아한 표정","뒤쪽 문틈 빛"],ingr:["부모님_아버지"],
+  script:[["효과음","또각."]],
+  p:"In the dark theater, the elderly father turns his head over his shoulder toward the back door where a strip of warm light comes in, his expression puzzled and wary. The elderly couple exactly as in the ingredient sheets: the father with short white hair, tanned face, grey jacket over a navy shirt; the mother with short curly greying hair, round gentle face, floral blouse under a quilted navy vest."},
+ {t:"그날까지 12일",chk:["밤의 빈 한강 둑, 사람 없음","오른쪽 가로등 하나","갈대, 멀리 다리 불빛","위쪽에 빈 하늘"],ingr:["장소_한강 둑"],
+  script:[["자막","그날까지 12일"],["자막","다음 화 · 인사 없는 퇴장"]],
+  p:"Night, the lonely Han River embankment, empty, a single warm sodium streetlight on the right, tall silver grass moving in the wind, the dark river and distant city and bridge lights. No people. Lots of dark empty sky in the upper part of the frame."}
+];
+const IMG={"소품_보자기":"ref_bojagi","부모님_아버지":"ref_father","부모님_엄마":"ref_mother","장소_바람극장":"ref_theater","서진우_1부 무명":"ref_jinwoo1","서진우_무대 의상(1화 7장)":"ref_stage","이은재_1~3부 팬":"ref_eunjae_fan","박태식_1~4부":"ref_taesik","장소_한강 둑":"ref_river","소품_베이지 하이힐":"ref_heel","정희_반지 손":"ref_ringhand"};
+const CHG={3:"콘티 이후 바뀜: 방 안 → 툇마루(신발은 바깥 댓돌 위)",10:"콘티 이후 바뀜: 진우 뒤에 객석·비상구 없이 무대 막만, 눈물 없음. 진우 얼굴 시트도 함께 넣기"};
+const DONE=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let done={};try{done=JSON.parse(localStorage.getItem("ep03done")||"{}")}catch(_){}
+DONE.forEach(n=>{if(!C[n-1].me)done[n]=true});
+const flowN=C.filter(c=>!c.me).length;
+document.getElementById("cuts").innerHTML=C.map((c,i)=>{const n=i+1;
+  if(c.me)return `<article class="cut done" id="c${n}"><div class="head"><span class="no">${n}</span><h3>${c.t}</h3><span class="tag t-me">Claude 제작</span><span class="tag t-done">완성</span></div><div class="body"><div class="me">${esc(c.me)}</div></div></article>`;
+  const ST=c.plain?PLAIN:STYLE;const full=ST+" "+c.p+END;
+  return `<article class="cut${done[n]?" done":""}" id="c${n}"><div class="head"><span class="no">${n}</span><h3>${c.t}${c.first?" · 먼저 뽑기":""}</h3>${DONE.includes(n)?'<span class="tag t-done">완성</span>':'<span class="tag t-flow">Flow 3:4</span>'}<label class="done-l"><input type="checkbox" id="d${n}" data-n="${n}" ${done[n]?"checked":""}>완료</label></div>
+  <div class="body">${c.chk?`<div class="chk"><div class="lbl">그림 확인 · 이게 다 보이면 OK, 하나라도 없으면 다시 뽑기</div><ul>${c.chk.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}<div><div class="lbl">각본 (식자팀이 얹을 글자)</div><div class="script">${c.script.map(s=>`<q data-w="${esc(s[0])}">${esc(s[1])}</q>`).join("")}</div></div>
+  <div><div class="lbl">함께 넣을 재료 · 이미지를 길게 눌러(PC는 우클릭) 저장한 뒤 Flow에 올리세요</div><div class="ingr">${c.ingr.length?c.ingr.map(x=>IMG[x]?`<figure class="ref"><img src="${IMG[x]}.jpg" alt="${esc(x)}" loading="lazy"><figcaption>${esc(x)}</figcaption></figure>`:`<span>${esc(x)}</span>`).join(""):"<span>없음 (프롬프트만)</span>"}</div></div>
+  <div><div class="lbl">Flow 프롬프트</div><div class="pbox"><pre id="p${n}">${esc(full)}</pre><button class="copy" type="button" data-t="p${n}">복사</button></div></div>${(c.alts||[]).map((a,k)=>`<div><div class="lbl">막히면 ${esc(a[0])}</div><div class="pbox"><pre id="p${n}_${k}">${esc(ST+" "+a[1]+END)}</pre><button class="copy" type="button" data-t="p${n}_${k}">복사</button></div></div>`).join("")}</div></article>`}).join("");
+function upd(){const k=C.filter((c,i)=>!c.me&&done[i+1]).length;document.getElementById("cnt").textContent=`완료 ${k} / ${flowN}`;document.getElementById("fill").style.width=(k/flowN*100)+"%"}
+document.addEventListener("change",e=>{const cb=e.target.closest("input[data-n]");if(!cb)return;done[cb.dataset.n]=cb.checked;cb.closest(".cut").classList.toggle("done",cb.checked);try{localStorage.setItem("ep03done",JSON.stringify(done))}catch(_){}upd()});
+document.addEventListener("click",e=>{const b=e.target.closest("button.copy");if(!b)return;const el=document.getElementById(b.dataset.t);
+  const ok=()=>{b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1500)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="선택됨"};
+  try{navigator.clipboard.writeText(el.textContent).then(ok,sel)}catch(_){sel()}});
+upd();
+</script>
+<script>
+(function(){const L=document.getElementById("cuts"),W=document.querySelector(".wrap"),B=document.getElementById("vmode"),C=document.getElementById("scnt"),P=document.getElementById("sprev"),N=document.getElementById("snext");
+const tot=()=>L.children.length;const idx=()=>Math.round(L.scrollLeft/Math.max(1,L.clientWidth+12));
+function upd(){const i=idx();C.textContent=(i+1)+" / "+tot();P.disabled=i<=0;N.disabled=i>=tot()-1}
+function go(d){const i=Math.max(0,Math.min(tot()-1,idx()+d));L.scrollTo({left:L.children[i].offsetLeft-L.offsetLeft,behavior:"smooth"})}
+function set(sw){L.classList.toggle("swipe",sw);W.classList.toggle("swipe-on",sw);B.textContent=sw?"세로로 보기":"넘겨 보기";try{localStorage.setItem("ordermode",sw?"swipe":"list")}catch(e){}upd()}
+let m="swipe";try{m=localStorage.getItem("ordermode")||"swipe"}catch(e){}
+set(m!=="list");B.onclick=()=>set(!L.classList.contains("swipe"));P.onclick=()=>go(-1);N.onclick=()=>go(1);
+L.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);
+addEventListener("keydown",e=>{if(!L.classList.contains("swipe")||e.target.closest("pre,input"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});})();
+</script>

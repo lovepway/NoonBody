@@ -1,0 +1,85 @@
+<title>첫번째 살인 1화 완성본</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 대표 검토용. 인스타 4:5 장을 세로로 나열, 장마다 번호·상태·검수 메모 */
+:root{--ink:#0e0f12;--panel:#17181d;--line:#2e3039;--paper:#e9e6df;--mute:#9a9aa3;--blood:#b3262e;--ok:#7fb38a;--wait:#7fa3c9;
+ --display:"Black Han Sans","Noto Sans KR",sans-serif;--body:"Noto Sans KR",system-ui,sans-serif;color-scheme:dark}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.6;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:560px;margin:0 auto}
+header{padding-block:40px 18px}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,8vw,42px);margin:8px 0 6px;line-height:1.1}
+h1 span{color:var(--blood)}
+header p{margin:0;color:var(--mute);font-size:14px}
+.prog{display:flex;gap:4px;margin-top:14px}
+.prog i{flex:1;height:6px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--blood)}
+.slide{margin-top:22px}
+.meta{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.meta b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--blood);font-variant-numeric:tabular-nums}
+.meta span{font-size:14px;font-weight:500;flex:1}
+.chip{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.c-ok{color:var(--ok)}.c-wait{color:var(--wait)}
+.slide img{display:block;width:100%;height:auto;aspect-ratio:4/5;border:1px solid var(--line);background:#000}
+.ph{aspect-ratio:4/5;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;text-align:center;padding:20px;max-width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.box{margin-top:34px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;font-size:14px}
+.box b{display:block;margin-bottom:4px}
+.tools{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--mute)}
+.tools button,.nav button{background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+#list.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#list.swipe::-webkit-scrollbar{display:none}
+#list.swipe .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;margin-top:16px}
+.nav{display:none;justify-content:space-between;align-items:center;margin-top:12px}
+.swipe-on .nav{display:flex}
+.nav span{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.nav button:disabled{opacity:.35}
+.meta .chip{flex:none}
+</style>
+<div class="wrap">
+<header>
+ <div class="eyebrow">대표 검토용 · 인스타 4:5</div>
+ <h1>첫번째 <span>살인</span> 1화</h1>
+ <p>20장 모두 완성됐어요. 고칠 장은 번호와 함께 말씀만 해주세요. "7장 대사 바꿔", "2장 다시"처럼요.</p>
+ <div class="prog" id="prog"></div>
+<div class="tools"><button id="mode" type="button">세로로 보기</button><span>옆으로 밀거나 ← → 키로 넘겨요</span></div>
+</header>
+<div id="list"></div>
+<div class="nav"><button id="prev" type="button">‹ 이전</button><span id="cnt">1 / 20</span><button id="next" type="button">다음 ›</button></div>
+<div class="box"><b>공통 메모</b>Flow가 넣는 오른쪽 아래 반짝이(✦) 표시는 모든 장에서 지웠어요. 대신 인스타에 올릴 때 게시글에 AI로 만들었다고 적고 'AI 정보' 라벨을 켜주세요.</div>
+</div>
+<script>
+const S=[
+ ["표지","ok","제목과 회차."],
+ ["달리는 발","ok","탁·탁·탁이 점점 진해지다 급정거한 발 옆에 '멈칫.'. 워터마크 제거. 운동화는 원본 그대로."],
+ ["새벽의 발견","ok","가쁜 숨 '헉.. 헉.. 헉..' 세 번, 점점 크게."],
+ ["112 신고","ok","전화 말풍선은 꼬리가 입 쪽을 향해요. 효과음 '뚜르르…'."],
+ ["새벽의 다리","ok","더 강렬하게: 대비를 올리고 차가운 색감, 가장자리를 어둡게, 핏빛 테두리를 굵게. 자막 '새벽 5시 52분. 신원 미상의 여성.'"],
+ ["바람극장 입구","ok","'그날로부터 14일 전'을 이 장 위쪽으로 합쳤어요(20장 제한 때문에). '객석 60석'은 뺐어요."],
+ ["입장 중인 객석","ok","공연 전 입장 장면으로 바꿨어요. 맨 뒷줄 비상구 옆에 가장 먼저 와 있는 은재."],
+ ["무대 위의 진우","ok","이름표를 빼고 말풍선 꼬리가 진우를 향하게 했어요."],
+ ["눈물 한 줄","ok","다시 뽑은 컷. 무대 의상(검은 티셔츠)으로 7장과 이어져요."],
+ ["쥐어지는 손","ok","글자 없이 그대로."],
+ ["커튼콜","ok","효과음 '짝…' 두 개와 자막."],
+ ["먼저 나가는 사람","ok","벽 포스터의 엉터리 글자를 가리고 효과음 '끼익…'."],
+ ["분장실","ok","말풍선 꼬리가 말하는 사람을 향해요. 진우 얼굴의 점은 모두 지웠어요(방향이 반대로 나와서)."],
+ ["잔액 12,400원","ok","통장 화면 새로 그림(카드대금 -140,000원). 자막 '출연료는 카드값으로 다 나갔다. 월세는 석 달째 밀렸다.' + 대사 '태식아… 며칠만 재워줘.'"],["밤거리 투샷","ok","하늘 쪽에 자막."],["남의 집 소파","ok","구멍 난 양말이 잘 살았어요. 자막만."],["선생님","ok","화면 글자를 휴대폰이 누운 방향으로 돌리고, 알림 확대 칸, 진동 표현(지이잉), 진우 독백 두 줄."],["남겨진 머플러","ok","벽 포스터는 원본 그대로 두고 흐리게 처리했어요."],["또각","ok","효과음 '또각'."],
+ ["움찔","ok","'그날까지 14일', '움찔', 다음 화 제목."]];
+document.getElementById("prog").innerHTML=S.map(s=>`<i class="${s[1]==="ok"?"on":""}"></i>`).join("");
+document.getElementById("list").innerHTML=S.map((s,i)=>{const n=String(i+1).padStart(2,"0");
+ const body=s[1]==="ok"?`<img src="ep01_${n}.jpg" alt="${i+1}장 ${s[0]}" loading="lazy">`:`<div class="ph">Flow 이미지를 기다리는 중</div>`;
+ return `<section class="slide"><div class="meta"><b>${i+1}</b><span>${s[0]}</span><span class="chip ${s[1]==="ok"?"c-ok":"c-wait"}">${s[1]==="ok"?"완성":"대기"}</span></div>${body}${s[2]?`<div class="note">${s[2]}</div>`:""}</section>`}).join("");
+</script>
+<script>
+(function(){const L=document.getElementById("list"),W=document.querySelector(".wrap"),B=document.getElementById("mode"),C=document.getElementById("cnt"),P=document.getElementById("prev"),N=document.getElementById("next");
+const tot=()=>L.children.length;const idx=()=>Math.round(L.scrollLeft/Math.max(1,L.clientWidth));
+function upd(){const i=idx();C.textContent=(i+1)+" / "+tot();P.disabled=i<=0;N.disabled=i>=tot()-1}
+function go(d){L.scrollTo({left:(idx()+d)*L.clientWidth,behavior:"smooth"})}
+function set(sw){L.classList.toggle("swipe",sw);W.classList.toggle("swipe-on",sw);B.textContent=sw?"세로로 보기":"넘겨 보기";B.nextElementSibling.style.display=sw?"":"none";try{localStorage.setItem("viewmode",sw?"swipe":"list")}catch(e){}upd()}
+let m="swipe";try{m=localStorage.getItem("viewmode")||"swipe"}catch(e){}
+set(m!=="list");B.onclick=()=>set(!L.classList.contains("swipe"));P.onclick=()=>go(-1);N.onclick=()=>go(1);
+L.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);
+addEventListener("keydown",e=>{if(!L.classList.contains("swipe"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});})();
+</script>

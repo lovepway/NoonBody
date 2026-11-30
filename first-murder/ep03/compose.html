@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@500;700&display=block">
+<style>
+body{margin:0;background:#000}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#000;margin-bottom:20px}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flip{transform:scaleX(-1)}
+.cap{position:absolute;background:#000;color:#e9e6df;border:2px solid #2e3039;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:40px;line-height:1.45;padding:22px 32px}
+.sfx{position:absolute;font-family:'Nanum Pen Script',cursive;color:#f1ece2;text-shadow:0 0 18px rgba(0,0,0,.8),0 2px 0 #000}
+.bub{position:absolute;border-radius:40px;background:#f4f1ea;color:#111;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:40px;line-height:1.45;padding:26px 40px;text-align:center}
+.bub.sq{border-radius:6px}
+.bub .tail{position:absolute;width:0;height:0;border:22px solid transparent;border-top:34px solid #f4f1ea;left:50%;bottom:-54px;margin-left:-22px}
+.who{position:absolute;font-family:'Noto Sans KR',sans-serif;font-size:26px;color:#cfcac0;text-shadow:0 1px 3px #000}
+.frame{position:absolute;inset:18px;border:6px solid #b3262e;pointer-events:none}
+</style></head><body>
+
+<div class="s" id="e01"><img src="src_01c.jpg">
+ <div style="position:absolute;left:0;right:0;top:50px;text-align:center;font-family:'Black Han Sans';line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.85)"><div style="font-size:140px;color:#f1ece2">첫번째</div><div style="font-size:170px;color:#c4262f;margin-top:8px">살인</div></div>
+ <div style="position:absolute;left:0;right:0;bottom:60px;text-align:center;font-family:'Noto Sans KR';font-size:32px;letter-spacing:10px;color:#cfcac0;text-shadow:0 2px 8px #000,0 0 20px #000">3화 · 객석 맨 뒷줄</div></div>
+<div class="s" id="e02"><img src="src_02.jpg">
+ <div class="cap" style="left:60px;top:70px">충북 괴산. 새벽 다섯 시.</div></div>
+<div class="s" id="e03"><img src="s_03.jpg">
+ <div class="bub" data-to="745,165" style="left:50px;top:50px">진우 공연이 이번 주래요.<br>한 번은 가봐야죠.</div></div>
+<div class="s" id="e04"><img src="s_04.jpg">
+ <div class="bub" data-to="490,745" style="left:70px;top:1030px;font-size:34px;padding:20px 32px">…배우는 무슨.</div></div>
+<div class="s" id="e05"><img src="s_05.jpg">
+ <div class="cap" style="left:60px;top:60px">서울행 고속버스.</div></div>
+<div class="s" id="e06"><img src="s_06.jpg">
+ <div class="bub" data-to="380,520" style="left:60px;top:130px">여기가 맞나…</div></div>
+<div class="s" id="e07"><img src="s_07.jpg">
+ <div class="bub" data-to="505,315" style="left:290px;top:30px">여기 있네,<br>우리 아들 이름.</div></div>
+<div class="s" id="e08"><img src="s_08.jpg">
+ <div class="bub" data-to="1000,-80" style="left:560px;top:90px">두 장이요.</div></div>
+<div class="s" id="e09"><img src="s_09.jpg">
+ <div class="bub" data-to="795,475" style="left:300px;top:60px">야, 오늘 객석 꽤 찼다?</div></div>
+<div class="s" id="e10"><img src="s_10.jpg"></div>
+<div class="s" id="e11"><img src="s_11.jpg"></div>
+<div class="s" id="e12"><img src="s_12.jpg">
+ <div class="bub" data-to="540,880" style="left:400px;top:1040px">…엄마?</div></div>
+<div class="s" id="e13"><img src="s_13.jpg">
+ <div class="sfx" style="left:620px;top:220px;font-size:120px;opacity:.85">……</div></div>
+<div class="s" id="e16"><img src="s_16.jpg">
+ <div class="bub" data-to="540,420" style="left:250px;top:70px">그래도 나는,<br>이 무대 위에서만큼은…</div></div>
+<div class="s" id="e17"><img src="s_17.jpg"></div>
+<div class="s" id="e19"><img src="s_19.jpg">
+ <div class="sfx" style="left:70px;top:90px;font-size:130px;transform:rotate(-6deg)">또각.</div></div>
+<div class="s" id="e20"><img src="s_20.jpg">
+ <div style="position:absolute;left:0;right:0;top:180px;text-align:center;font-family:'Black Han Sans';line-height:1.05;text-shadow:0 4px 20px #000">
+  <div style="font-size:64px;color:#e9e6df">그날까지</div><div style="font-size:150px;color:#c4262f">12일</div></div>
+ <div style="position:absolute;left:0;right:0;bottom:36px;text-align:center;font-family:'Noto Sans KR';font-size:28px;letter-spacing:8px;color:#cfcac0;text-shadow:0 2px 8px #000,0 0 20px #000">다음 화 · 인사 없는 퇴장</div></div>
+<script>
+document.fonts.ready.then(()=>{document.querySelectorAll('.bub[data-to]').forEach(b=>{
+ const s=b.parentElement,[tx,ty]=b.dataset.to.split(',').map(Number);
+ const x=b.offsetLeft,y=b.offsetTop,w=b.offsetWidth,h=b.offsetHeight,cx=x+w/2,cy=y+h/2;
+ let dx=tx-cx,dy=ty-cy;const L=Math.hypot(dx,dy);dx/=L;dy/=L;
+ const t=Math.min(Math.abs((w/2-30)/(dx||1e-6)),Math.abs((h/2-14)/(dy||1e-6)));
+ const bx=cx+dx*t,by=cy+dy*t,px=-dy,py=dx,bw=26;
+ const len=Math.min(110,Math.max(60,L-t-90));const ex=bx+dx*len,ey=by+dy*len;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('width',1080);svg.setAttribute('height',1350);svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none';
+ svg.innerHTML=`<polygon points="${bx+px*bw},${by+py*bw} ${bx-px*bw},${by-py*bw} ${ex},${ey}" fill="#f4f1ea"/>`;
+ s.insertBefore(svg,b);});document.body.dataset.ready=1;});
+</script></body></html>
